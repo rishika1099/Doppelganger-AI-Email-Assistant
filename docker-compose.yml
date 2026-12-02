@@ -1,0 +1,17 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    volumes: [ollama:/root/.ollama]
+    ports: ["11434:11434"]
+  backend:
+    build: .
+    env_file: [.env]
+    environment:
+      LLM_BASE_URL: ${LLM_BASE_URL:-http://ollama:11434}
+    ports: ["127.0.0.1:8001:8001"]
+    volumes:
+      - ./config:/app/config:ro
+      - ./data:/app/data
+    depends_on: [ollama]
+volumes:
+  ollama: {}

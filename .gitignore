@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.env
+config/profile.yaml
+data/user_examples.jsonl
+data/state/
+eval/state/
+eval/.no_user_examples.jsonl
+eval/results/*.json
+runs/
+.DS_Store

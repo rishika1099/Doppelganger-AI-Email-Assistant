@@ -1,0 +1,1150 @@
+[
+  {
+    "id": "c566a696-52e3-5312-8b98-bfcfbae4e71d",
+    "topic": "Recruiter/Job Search",
+    "intents": [
+      "send_materials"
+    ],
+    "artifacts": [
+      "ds_resume"
+    ],
+    "subject": "Data Scientist opening at Lumen Analytics",
+    "sender": "Priya Nair <priya.nair@lumen.example.com>",
+    "body": "Hi Rishika, I came across your profile and think you'd be a strong fit for our Data Scientist role on the forecasting team. Could you send me your latest resume?",
+    "reply": "Hi Priya,\n\nThanks for reaching out, the forecasting team sounds like a great fit for what I've been working on. Here's my resume: {{ds_resume}}\n\nHappy to share more about my time-series projects if that's useful.\n\nBest,\nRishika"
+  },
+  {
+    "id": "a535d6e1-e656-5642-86b6-6a39a0cb5817",
+    "topic": "Recruiter/Job Search",
+    "intents": [
+      "send_materials",
+      "schedule"
+    ],
+    "artifacts": [
+      "ds_resume",
+      "calendly"
+    ],
+    "subject": "ML Engineer role, quick chat?",
+    "sender": "Marcus Lee <mlee@northwind.example.com>",
+    "body": "Hello Rishika, we're hiring an ML Engineer to work on our ranking models. Would you be open to a 20 minute intro call? Please also share your resume.",
+    "reply": "Hi Marcus,\n\nThanks for thinking of me! Ranking models are right up my alley. My resume is here: {{ds_resume}}\n\nFor the intro call, feel free to grab any slot that works for you: {{calendly}}\n\nLooking forward to it,\nRishika"
+  },
+  {
+    "id": "09b3f13d-68bb-5420-ba9a-c745727b2439",
+    "topic": "Recruiter/Job Search",
+    "intents": [
+      "send_materials"
+    ],
+    "artifacts": [
+      "swe_resume",
+      "github"
+    ],
+    "subject": "Backend Engineer, Python",
+    "sender": "Hannah Ortiz <hannah@brightpath.example.com>",
+    "body": "Hi Rishika, our platform team needs a backend engineer comfortable with Python and FastAPI. Can you send your resume and some code we could look at?",
+    "reply": "Hi Hannah,\n\nThank you for reaching out. I build most of my backends in FastAPI, so this is a great match. Here's my software engineering resume: {{swe_resume}}\n\nAnd you can browse my code here: {{github}}\n\nBest,\nRishika"
+  },
+  {
+    "id": "0df5732a-12db-5d92-9ed4-855469b45535",
+    "topic": "Recruiter/Job Search",
+    "intents": [
+      "request_info"
+    ],
+    "artifacts": [
+      "linkedin_profile"
+    ],
+    "subject": "Connecting",
+    "sender": "Tom Reyes <treyes@talentbridge.example.com>",
+    "body": "Hi Rishika, I recruit for several AI startups in New York. Do you have a LinkedIn I can connect with so I can keep you in mind for roles?",
+    "reply": "Hi Tom,\n\nThanks for reaching out! Of course, here's my LinkedIn: {{linkedin_profile}}\n\nI'm mainly interested in applied ML and LLM roles, so I'd love to hear about anything in that space.\n\nBest,\nRishika"
+  },
+  {
+    "id": "83208e9b-737f-51ab-88f2-6d5fff350d52",
+    "topic": "Recruiter/Job Search",
+    "intents": [
+      "schedule"
+    ],
+    "artifacts": [
+      "zoom_link"
+    ],
+    "subject": "Technical interview next round",
+    "sender": "Grace Kim <grace.kim@vectorworks.example.com>",
+    "body": "Hi Rishika, congrats on moving to the technical round! Our interviewer is free Thursday at 2pm ET. Does that work, and can you send a video link?",
+    "reply": "Hi Grace,\n\nThank you, I'm excited for the next round! Thursday at 2pm ET works for me. Here's the Zoom link: {{zoom_link}}\n\nSee you then,\nRishika"
+  },
+  {
+    "id": "b4c8456f-5856-54ea-b6ec-42b99ceff38e",
+    "topic": "Recruiter/Job Search",
+    "intents": [
+      "reschedule"
+    ],
+    "artifacts": [
+      "calendly"
+    ],
+    "subject": "Need to move your interview",
+    "sender": "Leo Park <leo.park@quantera.example.com>",
+    "body": "Hi Rishika, unfortunately our hiring manager has a conflict tomorrow. Could we reschedule your interview to sometime later this week?",
+    "reply": "Hi Leo,\n\nNo problem at all, thanks for letting me know. Please pick whichever time works best for the hiring manager here: {{calendly}}\n\nBest,\nRishika"
+  },
+  {
+    "id": "b61122b9-36fa-5050-a3c2-3cec5457f7d9",
+    "topic": "Recruiter/Job Search",
+    "intents": [
+      "accept_or_decline"
+    ],
+    "artifacts": [],
+    "subject": "Offer: Data Science Intern",
+    "sender": "Olivia Grant <ogrant@meridian.example.com>",
+    "body": "Hi Rishika, we're thrilled to offer you the Data Science Internship for this summer! Please let us know if you'd like to accept by Friday.",
+    "reply": "Hi Olivia,\n\nThank you so much, I'm thrilled to accept the offer! I really enjoyed meeting the team and can't wait to get started this summer.\n\nPlease let me know the next steps for paperwork.\n\nBest,\nRishika"
+  },
+  {
+    "id": "53c12374-5dfe-55a2-973a-3529a791c3ba",
+    "topic": "Recruiter/Job Search",
+    "intents": [
+      "accept_or_decline"
+    ],
+    "artifacts": [],
+    "subject": "Following up on our offer",
+    "sender": "Daniel Cho <dcho@heliosai.example.com>",
+    "body": "Hi Rishika, just checking whether you've made a decision on our ML Engineer offer. We'd love to have you on board.",
+    "reply": "Hi Daniel,\n\nThank you for the offer and for your patience. After a lot of thought, I've decided to accept another role that's closer to my research interests. I really appreciated getting to know the team and hope our paths cross again.\n\nBest,\nRishika"
+  },
+  {
+    "id": "8016d103-b6a3-5356-9ab1-b6a6d6047188",
+    "topic": "Recruiter/Job Search",
+    "intents": [
+      "send_materials"
+    ],
+    "artifacts": [
+      "portfolio",
+      "github"
+    ],
+    "subject": "Work samples",
+    "sender": "Aisha Bello <aisha@kitelabs.example.com>",
+    "body": "Hi Rishika, before we set up interviews, could you share a few projects or work samples you're proud of?",
+    "reply": "Hi Aisha,\n\nOf course! My portfolio has short write-ups of my favorite projects: {{portfolio}}\n\nThe code for most of them is on GitHub: {{github}}\n\nI'd especially point you to the LLM red-teaming and forecasting projects.\n\nBest,\nRishika"
+  },
+  {
+    "id": "e2f40371-e278-5e04-b1cf-270f7b605a77",
+    "topic": "Recruiter/Job Search",
+    "intents": [
+      "request_info"
+    ],
+    "artifacts": [
+      "phone_number"
+    ],
+    "subject": "Quick phone screen",
+    "sender": "Ben Carter <ben.carter@orbit.example.com>",
+    "body": "Hi Rishika, I'd like to do a quick 10 minute phone screen tomorrow afternoon. What's the best number to reach you?",
+    "reply": "Hi Ben,\n\nSounds good! You can reach me at {{phone_number}}. I'm free any time after 1pm tomorrow.\n\nTalk soon,\nRishika"
+  },
+  {
+    "id": "d88436f6-f3fb-5019-b002-a05de2cd4631",
+    "topic": "Recruiter/Job Search",
+    "intents": [
+      "follow_up"
+    ],
+    "artifacts": [],
+    "subject": "Re: Application status",
+    "sender": "Mia Thompson <mia@clearsight.example.com>",
+    "body": "Hi Rishika, just following up to let you know the team is still reviewing applications. We expect to have an update next week.",
+    "reply": "Hi Mia,\n\nThanks for the update, I appreciate you keeping me in the loop. I'm still very interested in the role and look forward to hearing from you next week.\n\nBest,\nRishika"
+  },
+  {
+    "id": "32a42818-b5a9-59b1-84a0-66396c572007",
+    "topic": "Recruiter/Job Search",
+    "intents": [
+      "send_materials",
+      "request_info"
+    ],
+    "artifacts": [
+      "ds_resume",
+      "linkedin_profile"
+    ],
+    "subject": "Referral for the NLP team",
+    "sender": "Kevin Huang <kevin.huang@polaris.example.com>",
+    "body": "Hey Rishika! I'd be happy to refer you for the NLP research engineer role on my team. Can you send me your resume and LinkedIn so I can submit it?",
+    "reply": "Hey Kevin,\n\nThank you so much, I really appreciate the referral! Here's my resume: {{ds_resume}}\n\nAnd my LinkedIn: {{linkedin_profile}}\n\nLet me know if you need anything else from me.\n\nThanks,\nRishika"
+  },
+  {
+    "id": "dd20df39-21d3-56cc-9f03-3e15b930b1ce",
+    "topic": "Professor/Academic",
+    "intents": [
+      "schedule"
+    ],
+    "artifacts": [
+      "calendly"
+    ],
+    "subject": "Meeting about your project proposal",
+    "sender": "Prof. Elena Rossi <erossi@university.example.edu>",
+    "body": "Hi Rishika, I read your project proposal and would like to discuss the evaluation plan. Can we find a time to meet this week?",
+    "reply": "Dear Professor Rossi,\n\nThank you for reading my proposal! I'd love to talk through the evaluation plan. Please feel free to book a time that suits you here: {{calendly}}\n\nBest regards,\nRishika"
+  },
+  {
+    "id": "226b40c8-2c7c-5d07-bf6d-088a0581e5f9",
+    "topic": "Professor/Academic",
+    "intents": [
+      "request_feedback"
+    ],
+    "artifacts": [
+      "draft"
+    ],
+    "subject": "Your paper draft",
+    "sender": "Prof. James Whitfield <jwhitfield@university.example.edu>",
+    "body": "Rishika, please send me the current draft of your workshop paper so I can give comments before the deadline.",
+    "reply": "Dear Professor Whitfield,\n\nThank you for offering to review it. I've attached the current draft of the workshop paper. I'd especially appreciate your thoughts on the related work section and the ablation table.\n\nBest regards,\nRishika"
+  },
+  {
+    "id": "86b6d98b-9796-5853-b766-32b4b1e8decd",
+    "topic": "Professor/Academic",
+    "intents": [
+      "reschedule"
+    ],
+    "artifacts": [
+      "zoom_link"
+    ],
+    "subject": "Can we meet online instead?",
+    "sender": "Prof. Amara Okafor <aokafor@university.example.edu>",
+    "body": "Hi Rishika, I'm traveling on Wednesday so I can't meet in person. Could we move our meeting online at the same time?",
+    "reply": "Dear Professor Okafor,\n\nOf course, that works perfectly. Here's the Zoom link for Wednesday at the same time: {{zoom_link}}\n\nSafe travels,\nRishika"
+  },
+  {
+    "id": "655625a1-88aa-5a4f-90eb-a40a64e59510",
+    "topic": "Professor/Academic",
+    "intents": [
+      "share_feedback"
+    ],
+    "artifacts": [],
+    "subject": "Comments on your midterm report",
+    "sender": "Prof. David Mendel <dmendel@university.example.edu>",
+    "body": "Rishika, nice work on the midterm report. The experiments are solid but the error analysis needs more depth. Please address that in the final version.",
+    "reply": "Dear Professor Mendel,\n\nThank you for the feedback, I'm glad the experiments came across well. I'll expand the error analysis with a breakdown by failure type and a few qualitative examples in the final version.\n\nBest regards,\nRishika"
+  },
+  {
+    "id": "8b261643-36d7-57b8-b4de-a65e67613dfb",
+    "topic": "Professor/Academic",
+    "intents": [
+      "send_materials"
+    ],
+    "artifacts": [
+      "report"
+    ],
+    "subject": "Progress report for the lab",
+    "sender": "Prof. Sun Wei <swei@university.example.edu>",
+    "body": "Hi Rishika, could you send me a short progress report on the benchmark experiments before Friday's lab meeting?",
+    "reply": "Dear Professor Sun,\n\nOf course. I've attached a short progress report on the benchmark experiments, including the latest results and the two open questions I'd like to discuss on Friday.\n\nBest regards,\nRishika"
+  },
+  {
+    "id": "80b422ca-9980-5dc6-8edf-6cb2087428f6",
+    "topic": "Professor/Academic",
+    "intents": [
+      "accept_or_decline"
+    ],
+    "artifacts": [],
+    "subject": "Research assistant position",
+    "sender": "Prof. Laura Bennett <lbennett@university.example.edu>",
+    "body": "Rishika, I have funding for a research assistant on our LLM evaluation project next semester. Would you be interested in joining?",
+    "reply": "Dear Professor Bennett,\n\nThank you so much for the offer! I'd be delighted to join the LLM evaluation project next semester. Please let me know what you'd like me to read or set up beforehand.\n\nBest regards,\nRishika"
+  },
+  {
+    "id": "84619f5a-9f75-52a5-a675-c594fb599533",
+    "topic": "Professor/Academic",
+    "intents": [
+      "request_info"
+    ],
+    "artifacts": [
+      "github"
+    ],
+    "subject": "Code for the reproduction",
+    "sender": "Prof. Ravi Iyer <riyer@university.example.edu>",
+    "body": "Hi Rishika, where can I find the code for your reproduction study? I'd like to try it on a different dataset.",
+    "reply": "Dear Professor Iyer,\n\nThanks for your interest! All the code is on GitHub: {{github}}\n\nThe README explains how to swap in a new dataset, and I'm happy to help if anything breaks.\n\nBest regards,\nRishika"
+  },
+  {
+    "id": "95163076-b077-5dce-8063-c94afb2e13a2",
+    "topic": "Professor/Academic",
+    "intents": [
+      "confirm"
+    ],
+    "artifacts": [],
+    "subject": "Thesis committee meeting",
+    "sender": "Prof. Elena Rossi <erossi@university.example.edu>",
+    "body": "Rishika, please confirm that you can attend the committee meeting on Monday at 11am in room 405.",
+    "reply": "Dear Professor Rossi,\n\nConfirmed, I'll be there on Monday at 11am in room 405. I'll bring printed copies of the slides for the committee.\n\nBest regards,\nRishika"
+  },
+  {
+    "id": "bae4a614-3c29-58d5-b771-2c06c527b11a",
+    "topic": "Professor/Academic",
+    "intents": [
+      "follow_up"
+    ],
+    "artifacts": [],
+    "subject": "Re: Recommendation letter",
+    "sender": "Prof. James Whitfield <jwhitfield@university.example.edu>",
+    "body": "Hi Rishika, just checking in: did the application portal confirm that my recommendation letter was received?",
+    "reply": "Dear Professor Whitfield,\n\nYes, the portal confirmed it yesterday. Thank you again for writing the letter, I really appreciate your support.\n\nBest regards,\nRishika"
+  },
+  {
+    "id": "9900733e-b943-5315-8eb3-51d570d9cafe",
+    "topic": "Teaching/Students",
+    "intents": [
+      "schedule"
+    ],
+    "artifacts": [
+      "calendly"
+    ],
+    "subject": "Help with homework 3",
+    "sender": "Jordan Blake <jb4521@university.example.edu>",
+    "body": "Hi Rishika, I'm stuck on the attention question in homework 3 and can't make regular office hours. Could we meet another time?",
+    "reply": "Hi Jordan,\n\nNo worries, the attention question trips a lot of people up. You can book a slot with me here: {{calendly}}\n\nBring what you've tried so far and we'll go through it together.\n\nBest,\nRishika"
+  },
+  {
+    "id": "f6be2820-9a50-53c8-812e-38c62c843c4f",
+    "topic": "Teaching/Students",
+    "intents": [
+      "request_info"
+    ],
+    "artifacts": [],
+    "subject": "Late submission policy",
+    "sender": "Sofia Martinez <sm3390@university.example.edu>",
+    "body": "Hi Rishika, I was sick this week. Is there any way I can get an extension on the assignment due Friday?",
+    "reply": "Hi Sofia,\n\nSorry to hear you were sick, I hope you're feeling better. The course allows extensions with a short note to the instructor, so please email the professor and cc me. Once it's approved, I'll update the deadline for you on the submission system.\n\nBest,\nRishika"
+  },
+  {
+    "id": "0ed2f439-577d-5cdf-83fe-1a5570de964a",
+    "topic": "Teaching/Students",
+    "intents": [
+      "request_feedback"
+    ],
+    "artifacts": [],
+    "subject": "Regrade request for quiz 2",
+    "sender": "Arjun Mehta <am6012@university.example.edu>",
+    "body": "Hi Rishika, I think question 4 on quiz 2 was graded incorrectly. Could you take another look at my answer?",
+    "reply": "Hi Arjun,\n\nThanks for flagging this. I'll take another look at question 4 this week and compare it with the rubric. I'll update your grade if there was a mistake and let you know either way.\n\nBest,\nRishika"
+  },
+  {
+    "id": "7a169ab3-00bb-5662-9104-33bd33e56504",
+    "topic": "Teaching/Students",
+    "intents": [
+      "reschedule"
+    ],
+    "artifacts": [
+      "zoom_link"
+    ],
+    "subject": "Office hours moved?",
+    "sender": "Chloe Adams <ca2876@university.example.edu>",
+    "body": "Hi Rishika, are office hours still happening today? I heard the room is closed.",
+    "reply": "Hi Chloe,\n\nGood question! The room is closed today, so office hours are moving online at the usual time. Here's the Zoom link: {{zoom_link}}\n\nSee you there,\nRishika"
+  },
+  {
+    "id": "84ddb928-3b2c-531b-8384-b1d006f3b770",
+    "topic": "Teaching/Students",
+    "intents": [
+      "share_feedback"
+    ],
+    "artifacts": [],
+    "subject": "Thank you!",
+    "sender": "Ethan Wright <ew2299@university.example.edu>",
+    "body": "Hi Rishika, just wanted to say thanks for the review session yesterday. The explanation of beam search finally made it click for me.",
+    "reply": "Hi Ethan,\n\nThat's so nice to hear, thank you! I'm really glad the beam search example helped. Good luck on the exam, you've got this.\n\nBest,\nRishika"
+  },
+  {
+    "id": "02cbf797-cd48-539f-b4da-1a029e54dce8",
+    "topic": "Teaching/Students",
+    "intents": [
+      "request_info"
+    ],
+    "artifacts": [
+      "github"
+    ],
+    "subject": "Starter code for the project",
+    "sender": "Nina Petrova <np2781@university.example.edu>",
+    "body": "Hi Rishika, where can we find the starter code for the final project? The link on the course page seems broken.",
+    "reply": "Hi Nina,\n\nThanks for catching that! The starter code lives on my GitHub until we fix the course page: {{github}}\n\nI'll ask the instructor to update the link today.\n\nBest,\nRishika"
+  },
+  {
+    "id": "743f9014-fa69-513f-b4be-3d0c48e015ba",
+    "topic": "Teaching/Students",
+    "intents": [
+      "confirm"
+    ],
+    "artifacts": [],
+    "subject": "Did you get my submission?",
+    "sender": "Lucas Brown <lb3305@university.example.edu>",
+    "body": "Hi Rishika, the upload page crashed when I submitted homework 4. Can you confirm whether my submission went through?",
+    "reply": "Hi Lucas,\n\nI just checked and your homework 4 submission went through at 11:42pm, before the deadline. You're all set.\n\nBest,\nRishika"
+  },
+  {
+    "id": "b59335ab-9c75-50ad-85d4-fd29a5d9cbb3",
+    "topic": "Group/Event Coordination",
+    "intents": [
+      "schedule"
+    ],
+    "artifacts": [
+      "calendly"
+    ],
+    "subject": "Planning the ML reading group",
+    "sender": "Zoe Fischer <zf2210@university.example.edu>",
+    "body": "Hi Rishika, we want to restart the ML reading group this semester. Can we meet to plan the paper list? Let me know your availability.",
+    "reply": "Hi Zoe,\n\nYes, let's bring it back! I already have a few LLM evaluation papers in mind. Here's my availability, grab whatever works: {{calendly}}\n\nBest,\nRishika"
+  },
+  {
+    "id": "3c17ac28-8b22-5a3c-b030-64021cf506db",
+    "topic": "Group/Event Coordination",
+    "intents": [
+      "confirm"
+    ],
+    "artifacts": [],
+    "subject": "Hackathon team check",
+    "sender": "Omar Haddad <oh2045@university.example.edu>",
+    "body": "Hey Rishika, can you confirm you're still on our team for the weekend hackathon? We need to submit names by tonight.",
+    "reply": "Hey Omar,\n\nConfirmed, I'm in! I can take the model and evaluation side if someone else wants the frontend.\n\nSee you Saturday,\nRishika"
+  },
+  {
+    "id": "7e2bb9b4-b39d-5a06-8fdb-85186f4d75f4",
+    "topic": "Group/Event Coordination",
+    "intents": [
+      "accept_or_decline"
+    ],
+    "artifacts": [],
+    "subject": "Invitation: Women in AI panel",
+    "sender": "Rachel Stein <rstein@womeninai.example.org>",
+    "body": "Hi Rishika, we'd love to invite you to speak on our student panel about getting into AI research. Would you be interested in joining us on March 12?",
+    "reply": "Hi Rachel,\n\nThank you so much for the invitation, I'd be honored to join the panel on March 12! Please send over the format and any questions you'd like me to prepare for.\n\nBest,\nRishika"
+  },
+  {
+    "id": "f5c4cb1a-f4e9-5370-a7d3-5c216e21f245",
+    "topic": "Group/Event Coordination",
+    "intents": [
+      "accept_or_decline"
+    ],
+    "artifacts": [],
+    "subject": "Join our study group?",
+    "sender": "Liam Walsh <lw3381@university.example.edu>",
+    "body": "Hi Rishika, a few of us are forming a study group for the optimization final. Would you like to join us on Sunday afternoons?",
+    "reply": "Hi Liam,\n\nThanks for thinking of me! Sundays are tough for me this month because of TA grading, so I'll have to pass for now. If you switch to a weekday evening, count me in.\n\nBest,\nRishika"
+  },
+  {
+    "id": "94a86364-ecc6-56fc-856b-350b8be3d611",
+    "topic": "Group/Event Coordination",
+    "intents": [
+      "schedule"
+    ],
+    "artifacts": [
+      "zoom_link"
+    ],
+    "subject": "Project kickoff call",
+    "sender": "Isabel Cruz <ic2190@university.example.edu>",
+    "body": "Hi team, let's have a kickoff call for the NLP course project. Rishika, could you set up a video call for Tuesday at 7pm?",
+    "reply": "Hi Isabel,\n\nSure thing! Here's the Zoom link for Tuesday at 7pm: {{zoom_link}}\n\nI'll share a short agenda before the call so we can split up tasks quickly.\n\nBest,\nRishika"
+  },
+  {
+    "id": "01d707af-5da0-5158-92b8-c1517ff5ced7",
+    "topic": "Group/Event Coordination",
+    "intents": [
+      "send_materials"
+    ],
+    "artifacts": [
+      "report"
+    ],
+    "subject": "Notes from the club meeting",
+    "sender": "Harper Nguyen <hn2299@university.example.edu>",
+    "body": "Hi Rishika, I missed the AI club meeting yesterday. Could you share the summary of what was decided?",
+    "reply": "Hi Harper,\n\nOf course! I've attached a summary of the meeting. The main decisions were the workshop date and the new speaker series.\n\nBest,\nRishika"
+  },
+  {
+    "id": "05ef8971-225a-5e03-b903-e190daffa6b1",
+    "topic": "Group/Event Coordination",
+    "intents": [
+      "reschedule"
+    ],
+    "artifacts": [
+      "calendly"
+    ],
+    "subject": "Group meeting conflict",
+    "sender": "Noah Kaplan <nk3012@university.example.edu>",
+    "body": "Hi Rishika, I have a conflict with our Thursday group meeting. Could we move it to a different time?",
+    "reply": "Hi Noah,\n\nNo problem! Please pick another slot that works for you here: {{calendly}}\n\nI'll update the rest of the group once it's set.\n\nBest,\nRishika"
+  },
+  {
+    "id": "7292d4e7-178f-511d-a5ab-fe1048bbe704",
+    "topic": "Group/Event Coordination",
+    "intents": [
+      "request_info"
+    ],
+    "artifacts": [],
+    "subject": "Workshop logistics",
+    "sender": "Fatima Yusuf <fyusuf@datafest.example.org>",
+    "body": "Hi Rishika, could you let me know how many people from your group will attend the Saturday workshop, and whether anyone needs a vegetarian lunch?",
+    "reply": "Hi Fatima,\n\nThanks for organizing! Five of us will attend, and three would like the vegetarian lunch.\n\nBest,\nRishika"
+  },
+  {
+    "id": "4c2e5e26-40e5-5b85-b832-c6249cfc8016",
+    "topic": "Group/Event Coordination",
+    "intents": [
+      "follow_up"
+    ],
+    "artifacts": [],
+    "subject": "Re: Volunteer sign-ups",
+    "sender": "Chris Doyle <cd2733@university.example.edu>",
+    "body": "Hi Rishika, just following up on the volunteer sign-ups for the open house. Any update on who can cover the morning shift?",
+    "reply": "Hi Chris,\n\nSorry for the delay! Priyanka and I can cover the morning shift. I'll send the final list of names by tonight.\n\nBest,\nRishika"
+  },
+  {
+    "id": "06e312e0-3d6e-555d-a0aa-b4b6c43d3ad9",
+    "topic": "Group/Event Coordination",
+    "intents": [
+      "confirm"
+    ],
+    "artifacts": [
+      "zoom_link"
+    ],
+    "subject": "Is tonight's session still on?",
+    "sender": "Ava Patel <ap2914@university.example.edu>",
+    "body": "Hi Rishika, are we still on for tonight's reading group session online? I can't find the link.",
+    "reply": "Hi Ava,\n\nYes, we're still on for 6pm tonight! Here's the Zoom link: {{zoom_link}}\n\nSee you there,\nRishika"
+  },
+  {
+    "id": "d1465105-1db4-5a70-8220-a34a4fc15b56",
+    "topic": "Group/Event Coordination",
+    "intents": [
+      "schedule"
+    ],
+    "artifacts": [],
+    "subject": "Lab social",
+    "sender": "Mateo Silva <ms3478@university.example.edu>",
+    "body": "Hey Rishika! We're planning a lab social before the break. When would you be free next week for dinner?",
+    "reply": "Hey Mateo,\n\nLove this idea! I'm free Tuesday or Thursday evening next week. Either works for me, so go with whatever suits most people.\n\nBest,\nRishika"
+  },
+  {
+    "id": "e44a86ad-0e98-5723-9d44-c75829e05b60",
+    "topic": "Group/Event Coordination",
+    "intents": [
+      "request_feedback"
+    ],
+    "artifacts": [
+      "draft"
+    ],
+    "subject": "Event flyer draft",
+    "sender": "Grace Liu <gl2840@university.example.edu>",
+    "body": "Hi Rishika, here's the draft flyer for the AI ethics talk. Could you take a look and share your thoughts?",
+    "reply": "Hi Grace,\n\nThe draft looks great! Two small suggestions: make the date and room bigger, and add a line on who the talk is for. Otherwise it's ready to go.\n\nBest,\nRishika"
+  },
+  {
+    "id": "a278967c-d688-59c2-a17b-e16ba73c376e",
+    "topic": "Group/Event Coordination",
+    "intents": [
+      "send_materials"
+    ],
+    "artifacts": [
+      "linkedin_profile"
+    ],
+    "subject": "Speaker bio",
+    "sender": "Rachel Stein <rstein@womeninai.example.org>",
+    "body": "Hi Rishika, for the panel page, could you send us a short bio and your LinkedIn?",
+    "reply": "Hi Rachel,\n\nHere's a short bio: Rishika is a graduate student working on LLM evaluation and safety, and a teaching assistant for the NLP course.\n\nAnd my LinkedIn: {{linkedin_profile}}\n\nBest,\nRishika"
+  },
+  {
+    "id": "0bb2cd59-123a-50de-b20f-c573db00bdd8",
+    "topic": "Feedback & Reviews",
+    "intents": [
+      "request_feedback"
+    ],
+    "artifacts": [
+      "draft"
+    ],
+    "subject": "Feedback on my SOP?",
+    "sender": "Ananya Rao <ar4120@university.example.edu>",
+    "body": "Hi Rishika, I'm applying to PhD programs and would really value your feedback on my statement of purpose draft. Could you review it this week?",
+    "reply": "Hi Ananya,\n\nI'd be happy to! I'll read through your draft this week and send comments by Friday. I'll focus on the research story and how clearly it connects to the labs you're applying to.\n\nBest,\nRishika"
+  },
+  {
+    "id": "78ff4022-6aff-5853-ae29-51fc197df783",
+    "topic": "Feedback & Reviews",
+    "intents": [
+      "share_feedback"
+    ],
+    "artifacts": [],
+    "subject": "Your talk at lab meeting",
+    "sender": "Prof. Sun Wei <swei@university.example.edu>",
+    "body": "Rishika, I really enjoyed your talk today. The red-teaming results were compelling. Next time, spend a bit less time on background.",
+    "reply": "Dear Professor Sun,\n\nThank you, I'm glad the red-teaming results came across well. That's a fair point about the background, I'll tighten it for the next talk.\n\nBest regards,\nRishika"
+  },
+  {
+    "id": "58c93110-4227-5a4b-ae62-fc9f0e720476",
+    "topic": "Feedback & Reviews",
+    "intents": [
+      "request_feedback"
+    ],
+    "artifacts": [
+      "github"
+    ],
+    "subject": "Code review request",
+    "sender": "Ethan Park <ep2551@university.example.edu>",
+    "body": "Hey Rishika, could you review my pull request for the data loader? I'm not sure the batching logic is right.",
+    "reply": "Hey Ethan,\n\nSure, I'll take a look at the pull request this afternoon. I'll leave comments on the batching logic directly in GitHub so we can discuss there.\n\nBest,\nRishika"
+  },
+  {
+    "id": "40b33bd6-aac3-57c7-b08f-e5d5e6792965",
+    "topic": "Feedback & Reviews",
+    "intents": [
+      "share_feedback"
+    ],
+    "artifacts": [],
+    "subject": "Interview feedback",
+    "sender": "Grace Kim <grace.kim@vectorworks.example.com>",
+    "body": "Hi Rishika, the team gave great feedback on your technical interview. They liked how you explained trade-offs. We'll be in touch about next steps soon.",
+    "reply": "Hi Grace,\n\nThank you for passing that along, it's great to hear! I really enjoyed the conversation with the team. Looking forward to hearing about next steps.\n\nBest,\nRishika"
+  },
+  {
+    "id": "c106cd9b-b330-5d8a-8d62-5f328170cc21",
+    "topic": "Feedback & Reviews",
+    "intents": [
+      "request_feedback"
+    ],
+    "artifacts": [
+      "report"
+    ],
+    "subject": "Peer review for the project report",
+    "sender": "Daniela Gomez <dg3107@university.example.edu>",
+    "body": "Hi Rishika, you've been assigned as a peer reviewer for our team's final report. Could you send your comments by Monday?",
+    "reply": "Hi Daniela,\n\nThanks, I'll send my comments on your report by Monday. I'll organize them into major and minor points so they're easy to act on.\n\nBest,\nRishika"
+  },
+  {
+    "id": "11a3670c-f9c7-5a9e-bb99-042b40ec9c62",
+    "topic": "Feedback & Reviews",
+    "intents": [
+      "share_feedback"
+    ],
+    "artifacts": [],
+    "subject": "Course feedback",
+    "sender": "Prof. David Mendel <dmendel@university.example.edu>",
+    "body": "Rishika, the student evaluations are in and several students mentioned your recitations were the most helpful part of the course. Great job.",
+    "reply": "Dear Professor Mendel,\n\nThank you for sharing that, it really made my day! I enjoyed running the recitations and learned a lot from the students' questions.\n\nBest regards,\nRishika"
+  },
+  {
+    "id": "905f1115-6656-5465-b420-9e7ce0816d8c",
+    "topic": "Feedback & Reviews",
+    "intents": [
+      "request_feedback"
+    ],
+    "artifacts": [
+      "portfolio"
+    ],
+    "subject": "Thoughts on my portfolio site?",
+    "sender": "Kavya Menon <kavya.menon@example.com>",
+    "body": "Hi Rishika! I just launched my portfolio site. Since yours looks so polished, could you take a look and share your thoughts?",
+    "reply": "Hi Kavya,\n\nCongrats on launching it! I'll take a look tonight and send you a few notes. For comparison, here's mine: {{portfolio}}\n\nBest,\nRishika"
+  },
+  {
+    "id": "89b1bfc8-02d8-5bd9-ac37-710a2b97342d",
+    "topic": "Feedback & Reviews",
+    "intents": [
+      "share_feedback"
+    ],
+    "artifacts": [],
+    "subject": "Notes on your paper",
+    "sender": "Prof. James Whitfield <jwhitfield@university.example.edu>",
+    "body": "Rishika, here are my comments on the workshop paper: the method is clear, but the related work misses two recent benchmarks. Otherwise great work.",
+    "reply": "Dear Professor Whitfield,\n\nThank you for the thoughtful comments. I'll add the two recent benchmarks to the related work and send you the revised version by Thursday.\n\nBest regards,\nRishika"
+  },
+  {
+    "id": "9f4d3f30-7c53-5883-a7a9-492f37901a97",
+    "topic": "Feedback & Reviews",
+    "intents": [
+      "request_feedback"
+    ],
+    "artifacts": [
+      "draft"
+    ],
+    "subject": "Blog post draft",
+    "sender": "Sam Okoye <sam@aiweekly.example.com>",
+    "body": "Hi Rishika, thanks for agreeing to guest write for us! Here's the edited draft of your post. Could you review the changes before we publish?",
+    "reply": "Hi Sam,\n\nThanks for the edits! I'll review the draft today and get back to you with any changes by tomorrow morning.\n\nBest,\nRishika"
+  },
+  {
+    "id": "af68bf95-8bdc-5c5b-823e-cccc03c78a7f",
+    "topic": "Feedback & Reviews",
+    "intents": [
+      "share_feedback",
+      "follow_up"
+    ],
+    "artifacts": [],
+    "subject": "Following up on the mock interview",
+    "sender": "Riya Shah <rs4402@university.example.edu>",
+    "body": "Hi Rishika, just following up after our mock interview. I really liked your system design answer, but you could add more about monitoring.",
+    "reply": "Hi Riya,\n\nThank you for the mock interview and the notes! That's a great point about monitoring, I'll practice covering it in my next system design answer.\n\nBest,\nRishika"
+  },
+  {
+    "id": "9f99068e-3242-57e3-8bf3-52f2d57a1da7",
+    "topic": "Scheduling",
+    "intents": [
+      "schedule"
+    ],
+    "artifacts": [
+      "calendly"
+    ],
+    "subject": "Coffee chat?",
+    "sender": "Julia Brandt <jbrandt@example.com>",
+    "body": "Hi Rishika, I'm an alum working in ML at a startup. Happy to do a coffee chat if you'd like to talk about the industry. When would you be free?",
+    "reply": "Hi Julia,\n\nThank you so much for offering, I'd love that! Here's my availability, feel free to grab any slot: {{calendly}}\n\nBest,\nRishika"
+  },
+  {
+    "id": "39a05ac5-c733-5686-9d99-9266834b04f0",
+    "topic": "Scheduling",
+    "intents": [
+      "reschedule"
+    ],
+    "artifacts": [
+      "calendly"
+    ],
+    "subject": "Need to postpone our call",
+    "sender": "Victor Lam <vlam@example.com>",
+    "body": "Hi Rishika, something urgent came up and I need to postpone our call today. Sorry about that!",
+    "reply": "Hi Victor,\n\nNo worries at all, I hope everything's okay. Whenever you're ready, you can book a new time here: {{calendly}}\n\nBest,\nRishika"
+  },
+  {
+    "id": "57664d1a-7a5d-59f8-8307-60ff717ebc8b",
+    "topic": "Scheduling",
+    "intents": [
+      "schedule"
+    ],
+    "artifacts": [
+      "zoom_link"
+    ],
+    "subject": "Quick video call",
+    "sender": "Nadia Hassan <nhassan@example.com>",
+    "body": "Hi Rishika, could we do a quick video call tomorrow at noon to go over the dataset questions?",
+    "reply": "Hi Nadia,\n\nNoon tomorrow works for me. Here's the Zoom link: {{zoom_link}}\n\nTalk then,\nRishika"
+  },
+  {
+    "id": "ab86e54b-b95a-54bf-99be-d6b2195c986c",
+    "topic": "Scheduling",
+    "intents": [
+      "confirm"
+    ],
+    "artifacts": [],
+    "subject": "Meeting tomorrow",
+    "sender": "Victor Lam <vlam@example.com>",
+    "body": "Hi Rishika, just to confirm, we're meeting tomorrow at 3pm at the library cafe?",
+    "reply": "Hi Victor,\n\nYes, confirmed for tomorrow at 3pm at the library cafe. See you there!\n\nBest,\nRishika"
+  },
+  {
+    "id": "4ba89b69-14e7-5fae-8aca-bd753075534c",
+    "topic": "Scheduling",
+    "intents": [
+      "reschedule"
+    ],
+    "artifacts": [],
+    "subject": "Can't make it tomorrow",
+    "sender": "Tara Joshi <tj2176@university.example.edu>",
+    "body": "Hi Rishika, I can't make it to our meeting tomorrow. Could we push it back to Friday at the same time?",
+    "reply": "Hi Tara,\n\nFriday at the same time works for me. I've updated the invite.\n\nBest,\nRishika"
+  },
+  {
+    "id": "60a6967f-7f59-50a4-a7da-cd1400cae0e5",
+    "topic": "Scheduling",
+    "intents": [
+      "schedule"
+    ],
+    "artifacts": [
+      "phone_number"
+    ],
+    "subject": "Quick call about the internship",
+    "sender": "Ben Carter <ben.carter@orbit.example.com>",
+    "body": "Hi Rishika, do you have time for a quick call this afternoon about start dates? I can call you if you share your number.",
+    "reply": "Hi Ben,\n\nSure, I'm free after 2pm today. You can reach me at {{phone_number}}.\n\nTalk soon,\nRishika"
+  },
+  {
+    "id": "4a67d594-fde5-54a8-b513-ebcc622d26d7",
+    "topic": "Scheduling",
+    "intents": [
+      "schedule"
+    ],
+    "artifacts": [
+      "calendly"
+    ],
+    "subject": "Advising appointment",
+    "sender": "Graduate Advising <advising@university.example.edu>",
+    "body": "Hi Rishika, please schedule your end-of-semester advising appointment. Let us know your availability for next week.",
+    "reply": "Hi,\n\nThank you for the reminder! Here's my availability for next week: {{calendly}}\n\nAny time on Wednesday or Thursday morning works especially well.\n\nBest,\nRishika"
+  },
+  {
+    "id": "4a4e12d9-c210-55b9-8107-470786c2b52a",
+    "topic": "Scheduling",
+    "intents": [
+      "reschedule"
+    ],
+    "artifacts": [
+      "zoom_link"
+    ],
+    "subject": "Switch to virtual?",
+    "sender": "Julia Brandt <jbrandt@example.com>",
+    "body": "Hi Rishika, it's going to snow tomorrow. Could we switch our coffee chat to a virtual meeting instead?",
+    "reply": "Hi Julia,\n\nGood call, let's stay warm! Here's a Zoom link for the same time: {{zoom_link}}\n\nSee you then,\nRishika"
+  },
+  {
+    "id": "57d39cf6-667c-5e63-b3e6-7908974e8971",
+    "topic": "Scheduling",
+    "intents": [
+      "follow_up",
+      "schedule"
+    ],
+    "artifacts": [
+      "calendly"
+    ],
+    "subject": "Re: Catching up",
+    "sender": "Kevin Huang <kevin.huang@polaris.example.com>",
+    "body": "Hey Rishika, just checking in! We talked about catching up after your finals. Want to find a time?",
+    "reply": "Hey Kevin,\n\nYes, finals are finally over! Here's my availability, pick whatever works: {{calendly}}\n\nLooking forward to catching up,\nRishika"
+  },
+  {
+    "id": "ea647608-c2f4-5146-a016-e524494337d4",
+    "topic": "Scheduling",
+    "intents": [
+      "confirm"
+    ],
+    "artifacts": [
+      "zoom_link"
+    ],
+    "subject": "Interview details",
+    "sender": "Leo Park <leo.park@quantera.example.com>",
+    "body": "Hi Rishika, please confirm your interview on Monday at 10am ET and share the meeting link you'd like to use.",
+    "reply": "Hi Leo,\n\nConfirmed for Monday at 10am ET. Here's the Zoom link: {{zoom_link}}\n\nLooking forward to it,\nRishika"
+  },
+  {
+    "id": "f131ebdb-aa94-5e2c-aa24-473584215b7d",
+    "topic": "Research Collaboration",
+    "intents": [
+      "accept_or_decline"
+    ],
+    "artifacts": [],
+    "subject": "Collaboration on jailbreak benchmark",
+    "sender": "Dr. Mira Kowalski <mkowalski@safetylab.example.org>",
+    "body": "Hi Rishika, I read your red-teaming report and would love to collaborate on a jailbreak benchmark. Would you be interested?",
+    "reply": "Hi Dr. Kowalski,\n\nThank you, I'd be very interested! A shared benchmark would fill a real gap. Could you share a bit more about the scope and timeline you have in mind?\n\nBest regards,\nRishika"
+  },
+  {
+    "id": "ce1dbf51-15f9-503e-a6c7-8186ab863d83",
+    "topic": "Research Collaboration",
+    "intents": [
+      "request_info"
+    ],
+    "artifacts": [
+      "github"
+    ],
+    "subject": "Your evaluation harness",
+    "sender": "Hiro Tanaka <htanaka@example.com>",
+    "body": "Hi Rishika, do you have the evaluation harness from your paper available somewhere? I'd like to compare against it.",
+    "reply": "Hi Hiro,\n\nYes, it's all on GitHub: {{github}}\n\nThe README has the exact commands for the paper's numbers. Let me know if you run into anything.\n\nBest,\nRishika"
+  },
+  {
+    "id": "bd3d9895-bc48-5204-9d1e-3c93cd3d4a7f",
+    "topic": "Research Collaboration",
+    "intents": [
+      "send_materials"
+    ],
+    "artifacts": [
+      "draft"
+    ],
+    "subject": "Shared paper draft",
+    "sender": "Dr. Mira Kowalski <mkowalski@safetylab.example.org>",
+    "body": "Hi Rishika, could you send me your latest draft of the methods section so I can merge it with mine?",
+    "reply": "Hi Dr. Kowalski,\n\nI've attached the latest draft of the methods section. I updated the data collection paragraph yesterday, so that part is the most current.\n\nBest regards,\nRishika"
+  },
+  {
+    "id": "44e31c03-45b1-5d3c-bd34-4975155afd24",
+    "topic": "Research Collaboration",
+    "intents": [
+      "schedule"
+    ],
+    "artifacts": [
+      "zoom_link"
+    ],
+    "subject": "Sync on experiments",
+    "sender": "Hiro Tanaka <htanaka@example.com>",
+    "body": "Hi Rishika, could we set up a call this week to sync on the experiment results? We're in different time zones so virtual is best.",
+    "reply": "Hi Hiro,\n\nAbsolutely. How about Thursday at 9am ET? Here's the Zoom link: {{zoom_link}}\n\nIf that's too early for you, I'm flexible.\n\nBest,\nRishika"
+  },
+  {
+    "id": "593d5ee7-1f48-56d3-b964-44c20c80479a",
+    "topic": "Research Collaboration",
+    "intents": [
+      "send_materials"
+    ],
+    "artifacts": [
+      "report"
+    ],
+    "subject": "Status update for the grant",
+    "sender": "Prof. Laura Bennett <lbennett@university.example.edu>",
+    "body": "Rishika, I need a short status update on your part of the project for the grant report. Can you send it by Wednesday?",
+    "reply": "Dear Professor Bennett,\n\nOf course. I'll send a short status update by Wednesday covering the completed experiments, the current results and next steps.\n\nBest regards,\nRishika"
+  },
+  {
+    "id": "e0d84c8f-febf-5a22-b20d-45ea1d8941aa",
+    "topic": "Research Collaboration",
+    "intents": [
+      "request_feedback"
+    ],
+    "artifacts": [
+      "draft"
+    ],
+    "subject": "Comments on the rebuttal",
+    "sender": "Hiro Tanaka <htanaka@example.com>",
+    "body": "Hi Rishika, I wrote a first draft of our rebuttal. Could you take a look and add your thoughts on reviewer 2?",
+    "reply": "Hi Hiro,\n\nThanks for starting the draft! I'll take a look tonight and add my response to reviewer 2's points on the baselines.\n\nBest,\nRishika"
+  },
+  {
+    "id": "af52d8f7-2c05-5729-9fb8-4fef7e89acbd",
+    "topic": "Research Collaboration",
+    "intents": [
+      "follow_up"
+    ],
+    "artifacts": [],
+    "subject": "Any update on the dataset?",
+    "sender": "Dr. Mira Kowalski <mkowalski@safetylab.example.org>",
+    "body": "Hi Rishika, any update on the annotated dataset? We'd like to start the analysis next week.",
+    "reply": "Hi Dr. Kowalski,\n\nThanks for checking in! The annotation is about 80% done, and I expect to share the full dataset by Monday.\n\nBest regards,\nRishika"
+  },
+  {
+    "id": "7da71ddb-f83e-5d9a-a912-5e023b4afea1",
+    "topic": "Research Collaboration",
+    "intents": [
+      "accept_or_decline"
+    ],
+    "artifacts": [],
+    "subject": "Reviewer invitation",
+    "sender": "Workshop Chairs <chairs@llmsafety-workshop.example.org>",
+    "body": "Dear Rishika, we would like to invite you to serve as a reviewer for the LLM Safety Workshop. Would you be able to review three papers?",
+    "reply": "Dear Workshop Chairs,\n\nThank you for the invitation. I'd be glad to serve as a reviewer and can take on three papers.\n\nBest regards,\nRishika"
+  },
+  {
+    "id": "5bbab068-fd51-57f3-983e-10b5a8c71359",
+    "topic": "Research Collaboration",
+    "intents": [
+      "request_info"
+    ],
+    "artifacts": [
+      "linkedin_profile"
+    ],
+    "subject": "Met you at the poster session",
+    "sender": "Elena Petrov <epetrov@example.com>",
+    "body": "Hi Rishika, we chatted at the poster session about evaluation metrics. Do you have a LinkedIn so we can stay in touch?",
+    "reply": "Hi Elena,\n\nGreat to hear from you, I enjoyed our chat! Here's my LinkedIn: {{linkedin_profile}}\n\nLet's definitely stay in touch.\n\nBest,\nRishika"
+  },
+  {
+    "id": "e391371f-437e-51f8-a901-e64cc279f6cf",
+    "topic": "Recruiter/Job Search",
+    "intents": [
+      "send_materials"
+    ],
+    "artifacts": [
+      "swe_resume"
+    ],
+    "subject": "Full stack developer role",
+    "sender": "Laura Chen <lchen@stackhouse.example.com>",
+    "body": "Hi Rishika, we have a full stack developer role on our tools team. Could you send me your resume?",
+    "reply": "Hi Laura,\n\nThanks for reaching out! Here's my software engineering resume: {{swe_resume}}\n\nI'd love to hear more about the tools the team builds.\n\nBest,\nRishika"
+  },
+  {
+    "id": "7516f1da-b120-526b-a633-80cf5984624b",
+    "topic": "Recruiter/Job Search",
+    "intents": [
+      "schedule"
+    ],
+    "artifacts": [
+      "calendly"
+    ],
+    "subject": "Hiring manager chat",
+    "sender": "Priya Nair <priya.nair@lumen.example.com>",
+    "body": "Hi Rishika, the hiring manager would like to meet you. Could you share your availability for next week?",
+    "reply": "Hi Priya,\n\nThat's great news, thank you! Here's my availability for next week: {{calendly}}\n\nBest,\nRishika"
+  },
+  {
+    "id": "aa55da7d-0acc-5f87-8a7b-17fc2e0cdce1",
+    "topic": "Recruiter/Job Search",
+    "intents": [
+      "request_info"
+    ],
+    "artifacts": [],
+    "subject": "Start date and location",
+    "sender": "Olivia Grant <ogrant@meridian.example.com>",
+    "body": "Hi Rishika, could you let me know your preferred start date and whether you'd like to work from our New York office?",
+    "reply": "Hi Olivia,\n\nThanks for checking! I can start on June 2, and I'd love to work from the New York office.\n\nBest,\nRishika"
+  },
+  {
+    "id": "397f9c1a-fc0e-5221-9c30-9a83403b8a2f",
+    "topic": "Recruiter/Job Search",
+    "intents": [
+      "follow_up"
+    ],
+    "artifacts": [],
+    "subject": "Re: Following up",
+    "sender": "Mia Thompson <mia@clearsight.example.com>",
+    "body": "Hi Rishika, just checking in to see if you're still interested in the analytics role.",
+    "reply": "Hi Mia,\n\nThanks for checking in! Yes, I'm still very interested in the analytics role. Please let me know if you need anything else from me.\n\nBest,\nRishika"
+  },
+  {
+    "id": "0b5194f6-1e05-5dd4-884b-8b2f433b612b",
+    "topic": "Recruiter/Job Search",
+    "intents": [
+      "send_materials"
+    ],
+    "artifacts": [
+      "ds_resume",
+      "portfolio"
+    ],
+    "subject": "Applied AI fellowship",
+    "sender": "Fellowship Team <apply@aifellows.example.org>",
+    "body": "Hi Rishika, to complete your fellowship application, please send your data science resume and a link to your portfolio.",
+    "reply": "Hi,\n\nThank you! Here's my resume: {{ds_resume}}\n\nAnd my portfolio: {{portfolio}}\n\nPlease let me know if anything else is needed.\n\nBest,\nRishika"
+  },
+  {
+    "id": "edf858f9-3534-5ec4-9cec-9097b6a11b9c",
+    "topic": "Recruiter/Job Search",
+    "intents": [
+      "reschedule"
+    ],
+    "artifacts": [
+      "calendly"
+    ],
+    "subject": "Reschedule onsite",
+    "sender": "Daniel Cho <dcho@heliosai.example.com>",
+    "body": "Hi Rishika, we need to reschedule your onsite because two interviewers are out sick. Sorry for the inconvenience!",
+    "reply": "Hi Daniel,\n\nNo problem at all, I hope they feel better soon. Please choose a new date that works for the team here: {{calendly}}\n\nBest,\nRishika"
+  },
+  {
+    "id": "2c9e96ae-47d6-59e5-a4e5-b9348f62758f",
+    "topic": "Recruiter/Job Search",
+    "intents": [
+      "confirm"
+    ],
+    "artifacts": [],
+    "subject": "Background check form",
+    "sender": "Olivia Grant <ogrant@meridian.example.com>",
+    "body": "Hi Rishika, can you confirm you received the background check form and will complete it by Friday?",
+    "reply": "Hi Olivia,\n\nConfirmed, I received the form and will complete it by Friday.\n\nBest,\nRishika"
+  },
+  {
+    "id": "92564d5e-b259-546b-ad7b-c8a0e76d6430",
+    "topic": "Recruiter/Job Search",
+    "intents": [
+      "request_info"
+    ],
+    "artifacts": [
+      "github",
+      "linkedin_profile"
+    ],
+    "subject": "Profiles for our talent pool",
+    "sender": "Sara Ito <sito@deepbench.example.com>",
+    "body": "Hi Rishika, could you share your GitHub and LinkedIn so I can add you to our talent pool for ML roles?",
+    "reply": "Hi Sara,\n\nThanks for reaching out! Here's my GitHub: {{github}}\n\nAnd my LinkedIn: {{linkedin_profile}}\n\nBest,\nRishika"
+  },
+  {
+    "id": "fb8afa32-43a6-5788-9e7d-f2012730d3a6",
+    "topic": "Professor/Academic",
+    "intents": [
+      "schedule"
+    ],
+    "artifacts": [
+      "calendly"
+    ],
+    "subject": "Independent study",
+    "sender": "Prof. Ravi Iyer <riyer@university.example.edu>",
+    "body": "Hi Rishika, I'd be happy to supervise your independent study. Let's meet to discuss the scope. When are you available?",
+    "reply": "Dear Professor Iyer,\n\nThank you so much for agreeing to supervise! Please book any time that works for you here: {{calendly}}\n\nI'll bring a one-page outline of the scope.\n\nBest regards,\nRishika"
+  },
+  {
+    "id": "70ea86e5-49cb-5f45-b671-d9aac56ee2ec",
+    "topic": "Professor/Academic",
+    "intents": [
+      "request_feedback"
+    ],
+    "artifacts": [
+      "report"
+    ],
+    "subject": "Final project report",
+    "sender": "Prof. Amara Okafor <aokafor@university.example.edu>",
+    "body": "Rishika, before you submit the final report, would you like me to review it? Send it over by Tuesday.",
+    "reply": "Dear Professor Okafor,\n\nThank you, I'd really appreciate that! I'll send the final report over by Tuesday.\n\nBest regards,\nRishika"
+  },
+  {
+    "id": "f9db86e8-14f5-53b4-b4a7-acab7cf1e345",
+    "topic": "Professor/Academic",
+    "intents": [
+      "reschedule"
+    ],
+    "artifacts": [
+      "calendly"
+    ],
+    "subject": "Office hours cancelled",
+    "sender": "Prof. David Mendel <dmendel@university.example.edu>",
+    "body": "Rishika, I have to cancel our meeting this Friday. Please pick another time next week.",
+    "reply": "Dear Professor Mendel,\n\nNo problem. Please feel free to choose a time next week that suits you: {{calendly}}\n\nBest regards,\nRishika"
+  },
+  {
+    "id": "4504edf1-d4e0-58a9-8994-82c25250ea66",
+    "topic": "Professor/Academic",
+    "intents": [
+      "request_info"
+    ],
+    "artifacts": [],
+    "subject": "Conference travel",
+    "sender": "Prof. Laura Bennett <lbennett@university.example.edu>",
+    "body": "Rishika, could you let me know your travel dates for the conference so I can approve the funding request?",
+    "reply": "Dear Professor Bennett,\n\nOf course. I plan to fly out on May 6 and return on May 10. Thank you for approving the funding request.\n\nBest regards,\nRishika"
+  },
+  {
+    "id": "c2fc1350-80ff-5aa8-965c-08a847f969e3",
+    "topic": "Teaching/Students",
+    "intents": [
+      "schedule"
+    ],
+    "artifacts": [
+      "zoom_link"
+    ],
+    "subject": "Review session before the midterm",
+    "sender": "Jordan Blake <jb4521@university.example.edu>",
+    "body": "Hi Rishika, will there be an online review session before the midterm? A few of us would really appreciate it.",
+    "reply": "Hi Jordan,\n\nYes! I'll host an online review session on Sunday at 4pm. Here's the Zoom link: {{zoom_link}}\n\nFeel free to send questions ahead of time.\n\nBest,\nRishika"
+  },
+  {
+    "id": "78bb6944-5de0-5b6d-becf-712e6a41f9ad",
+    "topic": "Teaching/Students",
+    "intents": [
+      "request_feedback"
+    ],
+    "artifacts": [
+      "draft"
+    ],
+    "subject": "Project proposal feedback",
+    "sender": "Sofia Martinez <sm3390@university.example.edu>",
+    "body": "Hi Rishika, could you give our team some feedback on our project proposal before we submit it?",
+    "reply": "Hi Sofia,\n\nHappy to! I'll read your proposal tomorrow and send comments. I'll pay extra attention to the evaluation plan, since that's where most teams lose points.\n\nBest,\nRishika"
+  },
+  {
+    "id": "6bba6b3b-9b05-5baf-889e-9b764b3b96e3",
+    "topic": "Teaching/Students",
+    "intents": [
+      "request_info"
+    ],
+    "artifacts": [],
+    "subject": "Exam format",
+    "sender": "Arjun Mehta <am6012@university.example.edu>",
+    "body": "Hi Rishika, could you tell me whether the final exam is open book?",
+    "reply": "Hi Arjun,\n\nThe final is closed book, but you can bring one double-sided page of notes.\n\nBest,\nRishika"
+  },
+  {
+    "id": "8aaad84d-47fb-58c9-a717-4d773a97a204",
+    "topic": "Teaching/Students",
+    "intents": [
+      "follow_up"
+    ],
+    "artifacts": [],
+    "subject": "Re: Regrade request",
+    "sender": "Arjun Mehta <am6012@university.example.edu>",
+    "body": "Hi Rishika, just following up on my regrade request for quiz 2. Any update?",
+    "reply": "Hi Arjun,\n\nThanks for your patience! I reviewed question 4 and you were right, so I've added the two points back. Your updated grade should show up today.\n\nBest,\nRishika"
+  }
+]

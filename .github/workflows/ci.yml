@@ -1,0 +1,22 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v3
+      - run: uv venv .venv && uv pip install -p .venv/bin/python -e ".[dev]"
+      - run: .venv/bin/ruff check backend eval training
+      - run: .venv/bin/pytest -q
+      - name: Offline eval smoke test
+        run: EMBEDDING_BACKEND=hashing .venv/bin/python -m eval.run_eval --provider fake --min-artifact-f1 0.6
+  extension:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: for f in extension/src/*.js; do node --check "$f"; done
+      - run: node -e "JSON.parse(require('fs').readFileSync('extension/manifest.json'))"
+      - run: node --test extension/tests/*.test.js

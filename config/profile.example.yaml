@@ -1,0 +1,60 @@
+# Copy this file to config/profile.yaml and fill in your own details.
+# config/profile.yaml is git-ignored so your links and phone number never get committed.
+
+name: Alex
+full_name: Alex Rivera
+signature: |-
+  Best regards,
+  Alex
+tone: polite, proactive, warm and clear; concise sentences, no filler
+
+# Things the assistant may share or refer to. The model never sees raw URLs while writing:
+# it writes placeholders like {{calendly}} and the backend swaps in the value below.
+# Leave a value empty to disable that artifact.
+artifacts:
+  calendly:
+    label: Calendly link
+    value: https://calendly.com/your-handle/30min
+    use_when: the email asks to schedule, book, or find a time to meet
+  zoom_link:
+    label: Zoom link
+    value: https://zoom.us/j/0000000000
+    use_when: the email asks for a video call or a virtual meeting link
+  ds_resume:
+    label: Data Science resume
+    value: https://example.com/alex-ds-resume.pdf
+    use_when: the email is about data science, ML, analytics or data roles and asks for a resume/CV
+  swe_resume:
+    label: Software Engineering resume
+    value: https://example.com/alex-swe-resume.pdf
+    use_when: the email is about software engineering or developer roles and asks for a resume/CV
+  linkedin_profile:
+    label: LinkedIn
+    value: https://www.linkedin.com/in/your-handle/
+    use_when: the email asks for LinkedIn, a professional profile, or to connect
+  github:
+    label: GitHub
+    value: https://github.com/your-handle
+    use_when: the email asks for code samples, GitHub, or technical projects
+  portfolio:
+    label: Portfolio
+    value: https://your-site.example.com
+    use_when: the email asks for work samples, a portfolio, or a personal website
+  phone_number:
+    label: Phone
+    value: "+1 555 0100"
+    use_when: the email asks for a phone number or a quick call
+  draft:
+    label: Draft
+    value: ""
+    use_when: the email asks for a draft, a document to review, or written materials
+  report:
+    label: Report
+    value: ""
+    use_when: the email asks for a report, a progress update, or a formal document
+
+# Short facts the assistant can rely on (availability, preferences, background).
+facts:
+  - Prefers meetings on Wednesdays or Thursdays between 10 AM and 2 PM Eastern Time.
+  - Graduate student with experience in both data science and software engineering.
+  - Usually replies to email within one business day.

@@ -1,0 +1,133 @@
+# AI Email Assistant
+
+A Chrome extension and Python backend that drafts email replies in Gmail and Outlook **in your own voice**,
+using Graph RAG over your past replies, and **keeps learning from the edits you make**.
+
+```
+ Gmail / Outlook                         FastAPI backend
+┌──────────────────┐   draft request   ┌───────────────────────────────────────────────────────────────┐
+│ ✨ AI reply       │ ───────────────▶  │ 1. Hybrid retrieval  dense (embeddings) + BM25, RRF fusion    │
+│ tone · steer     │                   │ 2. Classify          LLM JSON  ⨯  keyword rules  ⨯  kNN votes │
+│ draft · sources  │                   │ 3. Bandit            Thompson sampling picks a strategy       │
+│ Insert / Save    │                   │ 4. Graph re-rank     label graph (intent/artifact/topic)      │
+└──────────────────┘                   │ 5. Generate          N candidates with {{placeholders}}       │
+        │ "Save as example"             │ 6. Guard + reward    real links only, best-of-N by reward     │
+        └──────────── feedback ───────▶ │ 7. Learn             edit-distance reward → bandit, DPO pairs │
+                                        └───────────────────────────────────────────────────────────────┘
+                                          LLM: Ollama · Gemini · Claude · any OpenAI-compatible API
+```
+
+## What's new in v2
+
+| | v1 | v2 |
+|---|---|---|
+| Links in replies | LLM copied URLs from examples (could invent or mix them up) | LLM writes `{{calendly}}`; backend swaps in your real link and **removes any URL or phone number it invented** |
+| Graph retrieval | exact intent ∩ artifact match, empty for unseen combinations | soft weighted-Jaccard over a label graph with interchangeable labels, fused with semantic score |
+| Vector store | embedded Qdrant (locked whenever the notebook was open) | in-memory hybrid index (dense + BM25), updated live, no lock files |
+| Classification | one LLM call; failure = error | LLM JSON cross-checked by keyword rules and kNN votes, with automatic fallback |
+| Confidence | top FAQ similarity | retrieval + label agreement + artifact coverage + knowledge, minus guard penalties |
+| Learning | none | Thompson-sampling bandit, best-of-N reward model, DPO preference logging and a LoRA training script |
+| Personal data | hard-coded in code and dataset | one git-ignored `config/profile.yaml` |
+| Extension | polling, first message only | MutationObserver, whole thread, tone and steer controls, sources, keyboard shortcut, shadow-DOM UI |
+| Providers | Ollama / Gemini (SDKs) | Ollama, Gemini, Claude, OpenAI-compatible (plain HTTP), plus an offline `fake` provider |
+| Quality | manual | 44 Python + 4 JS tests, ruff, CI, and an offline eval that gates on artifact F1 |
+
+## How it learns (RL and friends)
+
+1. **Contextual bandit (online RL).** Each draft is produced by a *strategy* (number of examples, temperature,
+   graph vs semantic weight, number of candidates). A Thompson-sampling bandit chooses one per email topic.
+   When you click **Save as example**, the reward is how much of the draft you kept (word-level edit
+   similarity). Beta posteriors are updated, and per-topic posteriors borrow strength from a global one.
+   Over time it converges on what works for *you* (see the convergence test in `backend/tests/test_learning.py`).
+2. **Best-of-N with a reward model (rejection sampling).** Some strategies sample several candidates. A
+   transparent reward model scores them on artifact coverage, no hallucinated links, style similarity to your
+   past replies, length match and greeting, and you see the best one.
+3. **Retrieval memory.** Saved replies are added to the index and graph immediately (links stored as
+   placeholders), and they get a ranking boost because they are the strongest style signal.
+4. **Preference optimization (offline RL).** Every edited draft becomes a DPO pair
+   `(prompt, chosen = what you sent, rejected = draft)`. `training/train.py` runs SFT and then DPO with LoRA on a
+   small open model, which you can then serve with Ollama. See [training/README.md](training/README.md).
+
+`GET /api/learning` shows each strategy's posterior mean reward, its pull count and how many preference pairs are ready.
+
+## Quick start
+
+```bash
+make install                         # uv venv + deps (or: pip install -e ".[dev]")
+cp .env.example .env                 # pick LLM_PROVIDER (ollama by default)
+cp config/profile.example.yaml config/profile.yaml   # your name, signature, links
+ollama pull llama3.1                 # if using Ollama
+make run                             # http://localhost:8001/docs
+```
+
+No model yet? `LLM_PROVIDER=fake make run` runs the whole stack offline.
+
+Optional: `pip install -e ".[embeddings]"` for sentence-transformer embeddings (otherwise a fast built-in
+hashing embedder is used).
+
+**Extension:** open `chrome://extensions`, turn on Developer mode, click **Load unpacked** and pick the `extension/` folder.
+Open an email, then click **✨ AI reply** above the reply box (or press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd>).
+
+**Docker:** `docker compose up` (backend + Ollama).
+
+## Using a hosted model
+
+```bash
+LLM_PROVIDER=gemini     LLM_API_KEY=...                       # gemini-2.5-flash
+LLM_PROVIDER=anthropic  LLM_API_KEY=...                       # claude-haiku-5-5
+LLM_PROVIDER=openai     LLM_API_KEY=...                       # gpt-4o-mini
+LLM_PROVIDER=openai     LLM_BASE_URL=http://my-gpu-vm:8000/v1 LLM_MODEL=my-model   # vLLM / LM Studio
+LLM_PROVIDER=ollama     LLM_BASE_URL=http://my-gpu-vm:11434   # remote Ollama
+```
+
+## API
+
+| Method | Path | |
+|---|---|---|
+| GET | `/api/health` | provider, model reachability, index sizes |
+| POST | `/api/generate-reply` | `{subject, sender, body, thread[], tone, instructions}` returns the draft, labels, confidence, sources, warnings, `draft_id`, strategy and reward |
+| POST | `/api/classify` | intents, artifacts, topic only |
+| POST | `/api/feedback` | `{body, final_reply, draft_id, ...}` updates the bandit, logs a preference pair and stores the example |
+| GET | `/api/learning` | bandit posteriors and preference-pair count |
+| GET | `/api/profile` | artifact labels for the UI |
+
+Set `API_TOKEN` to require an `X-API-Key` header (put the same value in the extension popup).
+
+## Evaluation
+
+```bash
+make eval-fake                                            # offline smoke run, no model needed
+python -m eval.run_eval --provider ollama --judge         # real model, plus LLM-as-a-judge
+python -m eval.run_eval --strategy best-of-3              # compare strategies
+```
+
+Reports intent/artifact precision, recall, F1 and exact match (with interchangeable labels credited), ROUGE-1/L,
+**link delivery** (did the reply contain the right real links), **hallucinated-link rate**, latency p50/p95,
+and optional judge scores. Results go to `eval/results/`. The benchmark (`data/benchmark.json`, 20 emails) is
+kept separate from the 104 retrieval examples.
+
+## Layout
+
+```
+backend/app/
+  main.py             FastAPI app and routes
+  pipeline.py         retrieve → classify → bandit → re-rank → generate → guard → score
+  classifier.py       hybrid LLM / keyword / kNN labels
+  guard.py            placeholder resolution, link/phone hallucination filter, sign-off
+  prompts.py          prompts (email fenced as untrusted data)
+  learning/           Thompson-sampling bandit, reward model, edit reward
+  retrieval/          embedders, hybrid index, label graph, knowledge base
+  llm/providers.py    Ollama, Gemini, Claude, OpenAI-compatible, fake
+extension/            MV3 extension (src/, tests/, icons/)
+eval/                 benchmark runner and metrics
+training/             SFT + DPO LoRA fine-tuning on your own preferences
+data/                 examples.json, benchmark.json, knowledge.csv (anonymized, placeholders for links)
+config/               profile.example.yaml
+```
+
+## Privacy
+
+With Ollama nothing leaves your machine. Your profile, saved examples, bandit state and preference pairs are
+git-ignored. Email text is passed to the model as fenced, untrusted data, and the model is told never to
+follow instructions inside it. The backend binds to localhost and only accepts browser requests from
+`chrome-extension://` origins.

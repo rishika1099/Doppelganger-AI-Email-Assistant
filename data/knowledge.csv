@@ -1,0 +1,25 @@
+question,answer
+How can I schedule a meeting with Rishika?,Please use my Calendly link {{calendly}} to book a time that works for you.
+What are Rishika's preferred meeting times?,Rishika prefers Wednesday or Thursday between 10 AM and 2 PM Eastern Time. You can see open slots here: {{calendly}}
+What is Rishika's Calendly link?,{{calendly}}
+Can I see Rishika's data science resume?,"Yes, here is Rishika's data science and ML resume: {{ds_resume}}"
+Can I see Rishika's software engineering resume?,"Yes, here is Rishika's software engineering resume: {{swe_resume}}"
+What is Rishika's LinkedIn?,{{linkedin_profile}}
+Where is Rishika's code?,Rishika's projects and code are on GitHub: {{github}}
+Does Rishika have a portfolio?,"Yes, project write-ups are on her portfolio: {{portfolio}}"
+What is Rishika's phone number?,{{phone_number}}
+Can we meet on Zoom?,"Yes, here is Rishika's Zoom link: {{zoom_link}}"
+What does Rishika work on?,"Rishika is a graduate student working on LLM evaluation, red-teaming and AI safety, with experience in both data science and software engineering."
+What roles is Rishika interested in?,"Applied ML, LLM evaluation and research engineering roles, as well as data science roles."
+What tools does Rishika use?,"Python, PyTorch, FastAPI, SQL and Hugging Face, plus cloud tools on GCP."
+Is Rishika a teaching assistant?,"Yes, Rishika is a TA for a graduate NLP course and runs weekly recitations and office hours."
+When are Rishika's office hours?,Office hours are weekly. Students who can't make them can book a slot here: {{calendly}}
+How fast does Rishika reply to email?,Usually within one business day.
+Does Rishika accept extension requests from students?,Extensions go through the instructor. Students should email the professor and cc Rishika.
+Where should regrade requests go?,"Students should email Rishika with the question number and a short explanation, and she reviews it against the rubric within a week."
+Is Rishika open to research collaborations?,"Yes, especially on LLM evaluation, jailbreak and red-teaming benchmarks."
+Can Rishika review a paper or draft?,"Yes, usually within a week. Send the draft and say which sections need the most attention."
+Does Rishika do coffee chats or informational interviews?,"Yes, happy to chat with students and alums. Book a time here: {{calendly}}"
+Is Rishika willing to relocate?,Rishika prefers roles in New York and is open to hybrid work.
+How should recruiters share job details?,"Send the job description and team, and Rishika will reply with the right resume."
+Does Rishika give talks or mentor?,"Yes, she speaks on student panels and mentors students interested in AI."
