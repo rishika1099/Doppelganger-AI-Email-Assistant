@@ -1,11 +1,14 @@
-# AI Email Assistant
+# Sent From My Clone
+
+> *Sent from my iPhone* told people you were busy. *Sent From My Clone* means you didn't even type it.
+
 
 A Chrome extension and Python backend that drafts email replies in Gmail and Outlook **in your own voice**,
 using Graph RAG over your past replies, and **keeps learning from the edits you make**.
 
 ```mermaid
 flowchart TB
-    U["📧 Gmail / Outlook<br/>✨ AI reply: tone + steer"]
+    U["📧 Gmail / Outlook<br/>✨ Clone reply: tone + steer"]
 
     subgraph API["FastAPI backend"]
         R["1. Hybrid retrieval<br/>embeddings + BM25, RRF fusion"]
@@ -90,7 +93,7 @@ Optional: `pip install -e ".[embeddings]"` for sentence-transformer embeddings (
 hashing embedder is used).
 
 **Extension:** open `chrome://extensions`, turn on Developer mode, click **Load unpacked** and pick the `extension/` folder.
-Open an email, then click **✨ AI reply** above the reply box (or press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd>).
+Open an email, then click **✨ Clone reply** above the reply box (or press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd>).
 
 **Docker:** `docker compose up` (backend + Ollama).
 

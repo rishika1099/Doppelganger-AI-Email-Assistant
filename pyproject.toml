@@ -1,5 +1,5 @@
 [project]
-name = "ai-email-assistant"
+name = "sent-from-my-clone"
 version = "2.0.0"
 description = "Graph RAG email reply assistant for Gmail and Outlook, with pluggable LLM providers."
 readme = "README.md"
