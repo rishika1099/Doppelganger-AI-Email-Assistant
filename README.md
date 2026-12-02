@@ -3,18 +3,47 @@
 A Chrome extension and Python backend that drafts email replies in Gmail and Outlook **in your own voice**,
 using Graph RAG over your past replies, and **keeps learning from the edits you make**.
 
-```
- Gmail / Outlook                         FastAPI backend
-┌──────────────────┐   draft request   ┌───────────────────────────────────────────────────────────────┐
-│ ✨ AI reply       │ ───────────────▶  │ 1. Hybrid retrieval  dense (embeddings) + BM25, RRF fusion    │
-│ tone · steer     │                   │ 2. Classify          LLM JSON  ⨯  keyword rules  ⨯  kNN votes │
-│ draft · sources  │                   │ 3. Bandit            Thompson sampling picks a strategy       │
-│ Insert / Save    │                   │ 4. Graph re-rank     label graph (intent/artifact/topic)      │
-└──────────────────┘                   │ 5. Generate          N candidates with {{placeholders}}       │
-        │ "Save as example"             │ 6. Guard + reward    real links only, best-of-N by reward     │
-        └──────────── feedback ───────▶ │ 7. Learn             edit-distance reward → bandit, DPO pairs │
-                                        └───────────────────────────────────────────────────────────────┘
-                                          LLM: Ollama · Gemini · Claude · any OpenAI-compatible API
+```mermaid
+flowchart LR
+    subgraph EXT["Chrome extension (Gmail / Outlook)"]
+        UI["✨ AI reply panel<br/>tone, steer, sources"]
+        ACT["Insert / Copy /<br/>Save as example"]
+    end
+
+    subgraph API["FastAPI backend"]
+        direction TB
+        R["1. Hybrid retrieval<br/>embeddings + BM25, RRF fusion"]
+        C["2. Classify<br/>LLM JSON x keyword rules x kNN votes"]
+        B["3. Bandit<br/>Thompson sampling picks a strategy"]
+        G["4. Graph re-rank<br/>intent / artifact / topic label graph"]
+        GEN["5. Generate<br/>N candidates with {{placeholders}}"]
+        GR["6. Guard + reward<br/>real links only, best-of-N"]
+        R --> C --> B --> G --> GEN --> GR
+    end
+
+    subgraph LEARN["Learning loop"]
+        direction TB
+        RW["Edit-distance reward"]
+        BS[("Bandit posteriors")]
+        EX[("Saved examples")]
+        PREF[("DPO preference pairs")]
+        TR["training/train.py<br/>SFT + DPO LoRA"]
+        RW --> BS
+        RW --> PREF --> TR
+    end
+
+    LLM{{"LLM: Ollama, Gemini, Claude,<br/>OpenAI-compatible"}}
+
+    UI -- "thread + subject" --> R
+    GR -- "draft, confidence, sources" --> UI
+    UI --> ACT
+    ACT -- "feedback (draft_id, final reply)" --> RW
+    ACT --> EX
+    C -.-> LLM
+    GEN -.-> LLM
+    BS -.-> B
+    EX -.-> R
+    TR -. "fine-tuned model served via Ollama" .-> LLM
 ```
 
 ## What's new in v2
