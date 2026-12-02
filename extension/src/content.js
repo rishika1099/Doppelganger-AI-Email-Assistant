@@ -36,7 +36,7 @@
         button{font:500 12px system-ui,sans-serif;border:1px solid #c7d2fe;background:#eef2ff;color:#3730a3;
           border-radius:999px;padding:5px 12px;cursor:pointer}
         button:hover{background:#e0e7ff}</style>
-        <button type="button" title="Draft a reply (Alt+Shift+R)">✨ Ask Emailio</button>`;
+        <button type="button" title="Draft a reply (Alt+Shift+R)">✨ Ask DoppelGanger</button>`;
       shadow.querySelector("button").addEventListener("click", (e) => {
         e.preventDefault();
         lastEditor = editor;
@@ -99,7 +99,7 @@
       @keyframes s{to{transform:rotate(360deg)}}
     </style>
     <div class="p">
-      <header><span>✨ Emailio</span><button class="close" title="Close">×</button></header>
+      <header><span>👯 DoppelGanger</span><button class="close" title="Close">×</button></header>
       <div class="body">
         <div class="row">
           <select class="tone" title="Tone">

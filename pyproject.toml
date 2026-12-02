@@ -1,5 +1,5 @@
 [project]
-name = "emailio"
+name = "ai-email-assistant"
 version = "2.0.0"
 description = "Graph RAG email reply assistant for Gmail and Outlook, with pluggable LLM providers."
 readme = "README.md"
