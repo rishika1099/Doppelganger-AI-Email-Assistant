@@ -53,7 +53,7 @@ def create_app(settings: Settings | None = None, llm: LLMProvider | None = None)
         app.state.pipeline = build_pipeline(settings, llm)
         yield
 
-    app = FastAPI(title="AI Email Assistant (DoppelGanger)", version=__version__, lifespan=lifespan)
+    app = FastAPI(title="AI Email Assistant (Doppelgänger)", version=__version__, lifespan=lifespan)
 
     # The extension calls the API from its background service worker (origin chrome-extension://<id>).
     app.add_middleware(
