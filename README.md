@@ -4,21 +4,22 @@ A Chrome extension and Python backend that drafts email replies in Gmail and Out
 using Graph RAG over your past replies, and **keeps learning from the edits you make**.
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph EXT["Chrome extension (Gmail / Outlook)"]
         UI["✨ AI reply panel<br/>tone, steer, sources"]
         ACT["Insert / Copy /<br/>Save as example"]
     end
 
     subgraph API["FastAPI backend"]
-        direction TB
+        direction LR
         R["1. Hybrid retrieval<br/>embeddings + BM25, RRF fusion"]
         C["2. Classify<br/>LLM JSON x keyword rules x kNN votes"]
         B["3. Bandit<br/>Thompson sampling picks a strategy"]
         G["4. Graph re-rank<br/>intent / artifact / topic label graph"]
         GEN["5. Generate<br/>N candidates with {{placeholders}}"]
         GR["6. Guard + reward<br/>real links only, best-of-N"]
-        R --> C --> B --> G --> GEN --> GR
+        R --> C --> B
+        B --> G --> GEN --> GR
     end
 
     subgraph LEARN["Learning loop"]
