@@ -5,46 +5,40 @@ using Graph RAG over your past replies, and **keeps learning from the edits you 
 
 ```mermaid
 flowchart TB
-    subgraph EXT["Chrome extension (Gmail / Outlook)"]
-        UI["✨ AI reply panel<br/>tone, steer, sources"]
-        ACT["Insert / Copy /<br/>Save as example"]
-    end
+    U["📧 Gmail / Outlook<br/>✨ AI reply: tone + steer"]
 
     subgraph API["FastAPI backend"]
-        direction LR
         R["1. Hybrid retrieval<br/>embeddings + BM25, RRF fusion"]
-        C["2. Classify<br/>LLM JSON x keyword rules x kNN votes"]
-        B["3. Bandit<br/>Thompson sampling picks a strategy"]
-        G["4. Graph re-rank<br/>intent / artifact / topic label graph"]
-        GEN["5. Generate<br/>N candidates with {{placeholders}}"]
-        GR["6. Guard + reward<br/>real links only, best-of-N"]
-        R --> C --> B
-        B --> G --> GEN --> GR
+        C["2. Classify intents + artifacts<br/>LLM, keyword rules, kNN votes"]
+        B["3. Bandit picks a strategy<br/>Thompson sampling per topic"]
+        G["4. Graph re-rank<br/>intent / artifact / topic graph"]
+        GEN["5. Generate N candidates<br/>with {{placeholders}}"]
+        GR["6. Guard + reward model<br/>real links only, best-of-N"]
+        R --> C --> B --> G --> GEN --> GR
     end
 
+    D["📝 Draft panel<br/>confidence, sources, Insert / Save"]
+
     subgraph LEARN["Learning loop"]
-        direction TB
-        RW["Edit-distance reward"]
+        RW["Reward = how much of the draft you kept"]
         BS[("Bandit posteriors")]
         EX[("Saved examples")]
         PREF[("DPO preference pairs")]
-        TR["training/train.py<br/>SFT + DPO LoRA"]
+        TR["SFT + DPO LoRA fine-tune"]
         RW --> BS
         RW --> PREF --> TR
     end
 
-    LLM{{"LLM: Ollama, Gemini, Claude,<br/>OpenAI-compatible"}}
+    LLM{{"LLM: Ollama, Gemini, Claude, OpenAI-compatible"}}
 
-    UI -- "thread + subject" --> R
-    GR -- "draft, confidence, sources" --> UI
-    UI --> ACT
-    ACT -- "feedback (draft_id, final reply)" --> RW
-    ACT --> EX
-    C -.-> LLM
-    GEN -.-> LLM
-    BS -.-> B
-    EX -.-> R
-    TR -. "fine-tuned model served via Ollama" .-> LLM
+    U --> R
+    GR --> D
+    D -- "Save as example" --> RW
+    D -- "Save as example" --> EX
+    GEN -.- LLM
+    BS -. "next draft" .-> B
+    EX -. "next draft" .-> R
+    TR -. "serve via Ollama" .-> LLM
 ```
 
 ## What's new in v2
