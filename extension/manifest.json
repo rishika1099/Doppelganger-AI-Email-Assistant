@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Sent From My Clone",
+  "name": "Emailio",
   "version": "2.0.0",
   "description": "Drafts replies in Gmail and Outlook in your own style, using your local Graph RAG backend.",
   "permissions": ["storage"],

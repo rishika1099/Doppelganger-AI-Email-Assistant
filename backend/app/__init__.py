@@ -1,2 +1,2 @@
-"""Sent From My Clone backend."""
+"""Emailio backend."""
 __version__ = "2.0.0"
