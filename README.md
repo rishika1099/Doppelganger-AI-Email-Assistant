@@ -131,7 +131,7 @@ python -m eval.run_eval --strategy best-of-3              # compare strategies
 Reports intent/artifact precision, recall, F1 and exact match (with interchangeable labels credited), ROUGE-1/L,
 **link delivery** (did the reply contain the right real links), **hallucinated-link rate**, latency p50/p95,
 and optional judge scores. Results go to `eval/results/`. The benchmark (`data/benchmark.json`, 20 emails) is
-kept separate from the 104 retrieval examples.
+kept separate from the 86 retrieval examples. All of it is synthetic: invented emails written in my voice, with fictional senders on example domains. Rebuild it with `python scripts/build_dataset.py`.
 
 ## Layout
 
@@ -148,7 +148,8 @@ backend/app/
 extension/            MV3 extension (src/, tests/, icons/)
 eval/                 benchmark runner and metrics
 training/             SFT + DPO LoRA fine-tuning on your own preferences
-data/                 examples.json, benchmark.json, knowledge.csv (anonymized, placeholders for links)
+scripts/              synthetic dataset sources and build_dataset.py
+data/                 examples.json, benchmark.json, knowledge.csv (synthetic, placeholders for links)
 config/               profile.example.yaml
 ```
 

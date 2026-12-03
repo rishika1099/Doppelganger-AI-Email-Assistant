@@ -21,9 +21,9 @@ class Artifact:
 
 @dataclass
 class Profile:
-    name: str = "Alex"
+    name: str = "Rishika"
     full_name: str = ""
-    signature: str = "Best regards,\nAlex"
+    signature: str = "Best,\nRishika"
     tone: str = "polite, proactive, and clear"
     artifacts: dict[str, Artifact] = field(default_factory=dict)
     facts: list[str] = field(default_factory=list)
@@ -40,7 +40,7 @@ class Profile:
                 value=str(spec.get("value") or ""),
                 use_when=str(spec.get("use_when") or ""),
             )
-        name = str(raw.get("name") or "Alex")
+        name = str(raw.get("name") or "Rishika")
         return cls(
             name=name,
             full_name=str(raw.get("full_name") or name),

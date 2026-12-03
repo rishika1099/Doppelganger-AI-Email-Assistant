@@ -106,7 +106,7 @@ def test_guard_removes_invented_phone(profile):
 
 
 def test_guard_appends_missing_artifact(profile):
-    out = finalize_reply("Hi,\n\nSure, happy to share.\n\nBest regards,\nAlex", profile, ["github"], "")
+    out = finalize_reply("Hi,\n\nSure, happy to share.\n\nBest regards,\nRishika", profile, ["github"], "")
     assert profile.artifacts["github"].value in out.text
     assert out.text.endswith(profile.signature)
     assert "github" in out.used_artifacts
@@ -120,13 +120,13 @@ def test_guard_drops_unavailable_placeholder(profile):
 
 @pytest.mark.parametrize("draft", [
     "Hi,\n\nThanks for your email. I will send it today.",
-    "Hi,\n\nI will send it today. Best Regards, Alex",
-    "Hi,\n\nI will send it today.\n\nBest,\nAlex",
+    "Hi,\n\nI will send it today. Best Regards, Rishika",
+    "Hi,\n\nI will send it today.\n\nBest,\nRishika",
     "Hi,\n\nI will send it today.\n\nThank you!",
 ])
 def test_signoff_replaced_but_body_kept(profile, draft):
     out = finalize_reply(draft, profile, [], "").text
     assert "I will send it today." in out
-    assert out.endswith(profile.signature) and out.count("Alex") == 1
+    assert out.endswith(profile.signature) and out.count("Rishika") == 1
     if draft.startswith("Hi,\n\nThanks for your email"):
         assert "Thanks for your email" in out

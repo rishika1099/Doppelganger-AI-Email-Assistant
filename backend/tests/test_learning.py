@@ -43,7 +43,7 @@ def test_bandit_respects_candidate_cap():
 
 def test_reward_model_prefers_clean_on_style_draft(profile):
     rm = RewardModel(HashingEmbedder())
-    examples = ["Hi Sam,\n\nThanks for reaching out! Book a time here: {{calendly}}.\n\nBest regards,\nAlex"]
+    examples = ["Hi Sam,\n\nThanks for reaching out! Book a time here: {{calendly}}.\n\nBest regards,\nRishika"]
     good = finalize_reply("Hi Jane,\n\nThanks for reaching out! Book a time here: {{calendly}}.", profile, ["calendly"], "")
     bad = finalize_reply("Greetings. See https://fake.example.com for times. " * 5, profile, ["calendly"], "")
     sg, _ = rm.score(good, needed=["calendly"], example_replies=examples, sender_name="Jane")
@@ -60,7 +60,7 @@ async def test_best_of_n_picks_highest_reward(settings, llm):
     llm.responses = [
         json.dumps({"intents": ["schedule"], "artifacts": ["calendly"], "topic": "Scheduling"}),
         "see https://invented.example.com",
-        "Hi Jane,\n\nHappy to chat! Grab any slot here: {{calendly}}.\n\nBest regards,\nAlex",
+        "Hi Jane,\n\nHappy to chat! Grab any slot here: {{calendly}}.\n\nBest regards,\nRishika",
         "ok",
     ]
     resp = await pipe.generate(REQ)

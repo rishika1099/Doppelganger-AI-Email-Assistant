@@ -1,12 +1,12 @@
 # Copy this file to config/profile.yaml and fill in your own details.
 # config/profile.yaml is git-ignored so your links and phone number never get committed.
 
-name: Alex
-full_name: Alex Rivera
+name: Rishika
+full_name: Rishika M.
 signature: |-
-  Best regards,
-  Alex
-tone: polite, proactive, warm and clear; concise sentences, no filler
+  Best,
+  Rishika
+tone: friendly, warm and direct; short paragraphs, concise sentences, no filler
 
 # Things the assistant may share or refer to. The model never sees raw URLs while writing:
 # it writes placeholders like {{calendly}} and the backend swaps in the value below.
@@ -22,11 +22,11 @@ artifacts:
     use_when: the email asks for a video call or a virtual meeting link
   ds_resume:
     label: Data Science resume
-    value: https://example.com/alex-ds-resume.pdf
+    value: https://example.com/your-ds-resume.pdf
     use_when: the email is about data science, ML, analytics or data roles and asks for a resume/CV
   swe_resume:
     label: Software Engineering resume
-    value: https://example.com/alex-swe-resume.pdf
+    value: https://example.com/your-swe-resume.pdf
     use_when: the email is about software engineering or developer roles and asks for a resume/CV
   linkedin_profile:
     label: LinkedIn
@@ -56,5 +56,8 @@ artifacts:
 # Short facts the assistant can rely on (availability, preferences, background).
 facts:
   - Prefers meetings on Wednesdays or Thursdays between 10 AM and 2 PM Eastern Time.
-  - Graduate student with experience in both data science and software engineering.
+  - Graduate student working on LLM evaluation, red-teaming and AI safety.
+  - Experience in both data science and software engineering (Python, PyTorch, FastAPI, SQL).
+  - Teaching assistant for a graduate NLP course; extensions go through the instructor.
+  - Prefers roles in New York and is open to hybrid work.
   - Usually replies to email within one business day.

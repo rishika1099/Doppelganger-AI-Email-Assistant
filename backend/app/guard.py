@@ -104,7 +104,7 @@ _SIGNOFF = re.compile(
 
 
 def _split_signoff(text: str, profile: Profile) -> tuple[str, str]:
-    """Split off the closing ("Best regards,\\nAlex") and replace it with the profile signature."""
+    """Split off the closing ("Best,\\nRishika") and replace it with the profile signature."""
     if text.rstrip().endswith(profile.signature.strip()):
         return text.rstrip()[: -len(profile.signature.strip())], profile.signature
     m = _SIGNOFF.search(text)

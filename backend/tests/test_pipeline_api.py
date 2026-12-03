@@ -33,7 +33,7 @@ async def test_heuristic_mode_makes_no_llm_call(llm, profile):
 async def test_pipeline_end_to_end(pipeline, llm, profile):
     llm.responses = [
         json.dumps({"intents": ["send_materials", "schedule"], "artifacts": ["ds_resume", "zoom_link"], "topic": "Recruiter/Job Search"}),
-        "Hi Jane,\n\nThanks for reaching out! My resume: {{ds_resume}}. Join me here: {{zoom_link}} or see https://made-up.example.com\n\nBest,\nAlex",
+        "Hi Jane,\n\nThanks for reaching out! My resume: {{ds_resume}}. Join me here: {{zoom_link}} or see https://made-up.example.com\n\nBest,\nRishika",
     ]
     resp = await pipeline.generate(EmailRequest(**REQ))
     assert profile.artifacts["ds_resume"].value in resp.draft_reply
@@ -66,14 +66,14 @@ def test_health_and_profile(client):
     h = client.get("/api/health").json()
     assert h["status"] == "ok" and h["examples_indexed"] > 50
     p = client.get("/api/profile").json()
-    assert p["name"] == "Alex" and any(a["key"] == "calendly" for a in p["artifacts"])
+    assert p["name"] == "Rishika" and any(a["key"] == "calendly" for a in p["artifacts"])
 
 
 def test_generate_endpoint(client):
     r = client.post("/api/generate-reply", json=REQ)
     assert r.status_code == 200, r.text
     body = r.json()
-    assert body["draft_reply"].endswith("Alex")
+    assert body["draft_reply"].endswith("Rishika")
     assert "ds_resume" in body["artifacts"]
 
 
@@ -86,7 +86,7 @@ def test_feedback_is_learned(client, settings):
     r = client.post("/api/feedback", json={
         "subject": "Coffee chat about quantum widgets",
         "body": "Want to grab coffee and talk about quantum widgets?",
-        "final_reply": "Hi Sam,\n\nQuantum widgets, yes please! Pick a time: https://calendly.com/your-handle/30min\n\nBest regards,\nAlex",
+        "final_reply": "Hi Sam,\n\nQuantum widgets, yes please! Pick a time: https://calendly.com/your-handle/30min\n\nBest regards,\nRishika",
         "intents": ["schedule"], "artifacts": ["calendly"],
     })
     assert r.status_code == 200
