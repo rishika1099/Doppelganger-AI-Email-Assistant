@@ -130,3 +130,32 @@ def test_signoff_replaced_but_body_kept(profile, draft):
     assert out.endswith(profile.signature) and out.count("Rishika") == 1
     if draft.startswith("Hi,\n\nThanks for your email"):
         assert "Thanks for your email" in out
+
+
+async def test_vertex_provider_builds_request_and_refreshes_token(monkeypatch):
+    import httpx
+    from app.llm import providers
+
+    tokens = iter(["old-token", "new-token"])
+    monkeypatch.setattr(providers, "_gcloud", lambda *a: next(tokens))
+    calls = []
+
+    async def fake_post(self, url, payload, headers=None):
+        calls.append((url, payload, headers))
+        if headers["Authorization"] == "Bearer old-token":
+            req = httpx.Request("POST", url)
+            raise httpx.HTTPStatusError("expired", request=req, response=httpx.Response(401, request=req))
+        return {"candidates": [{"content": {"parts": [{"text": "Hi there"}]}}]}
+
+    monkeypatch.setattr(providers.LLMProvider, "_post", fake_post)
+    llm = providers.build_provider("vertex", project="demo-proj")
+    out = await llm.complete("sys", "hello", json_mode=True)
+
+    assert out == "Hi there"
+    url, payload, headers = calls[-1]
+    assert url == ("https://aiplatform.googleapis.com/v1/projects/demo-proj/locations/global"
+                   "/publishers/google/models/gemini-2.5-flash:generateContent")
+    assert headers["Authorization"] == "Bearer new-token" and headers["x-goog-user-project"] == "demo-proj"
+    assert payload["generationConfig"]["responseMimeType"] == "application/json"
+    assert providers.build_provider("vertex", project="p", location="us-central1").endpoint().startswith(
+        "https://us-central1-aiplatform.googleapis.com/v1/projects/p/locations/us-central1/")

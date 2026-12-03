@@ -32,7 +32,7 @@ flowchart TB
         RW --> PREF --> TR
     end
 
-    LLM{{"LLM: Ollama, Gemini, Claude, OpenAI-compatible"}}
+    LLM{{"LLM: Ollama, Gemini, Vertex AI, Claude, OpenAI-compatible"}}
 
     U --> R
     GR --> D
@@ -56,8 +56,8 @@ flowchart TB
 | Learning | none | Thompson-sampling bandit, best-of-N reward model, DPO preference logging and a LoRA training script |
 | Personal data | hard-coded in code and dataset | one git-ignored `config/profile.yaml` |
 | Extension | polling, first message only | MutationObserver, whole thread, tone and steer controls, sources, keyboard shortcut, shadow-DOM UI |
-| Providers | Ollama / Gemini (SDKs) | Ollama, Gemini, Claude, OpenAI-compatible (plain HTTP), plus an offline `fake` provider |
-| Quality | manual | 44 Python + 4 JS tests, ruff, CI, and an offline eval that gates on artifact F1 |
+| Providers | Ollama / Gemini (SDKs) | Ollama, Gemini, Vertex AI, Claude, OpenAI-compatible (plain HTTP), plus an offline `fake` provider |
+| Quality | manual | 45 Python + 4 JS tests, ruff, CI, and an offline eval that gates on artifact F1 |
 
 ## How it learns (RL and friends)
 
@@ -101,11 +101,15 @@ Open an email, then click **✨ Ask Doppelgänger** above the reply box (or pres
 
 ```bash
 LLM_PROVIDER=gemini     LLM_API_KEY=...                       # gemini-2.5-flash
+LLM_PROVIDER=vertex     VERTEX_PROJECT=my-gcp-project         # Gemini on Vertex AI, billed to Cloud credits
 LLM_PROVIDER=anthropic  LLM_API_KEY=...                       # claude-haiku-5-5
 LLM_PROVIDER=openai     LLM_API_KEY=...                       # gpt-4o-mini
 LLM_PROVIDER=openai     LLM_BASE_URL=http://my-gpu-vm:8000/v1 LLM_MODEL=my-model   # vLLM / LM Studio
 LLM_PROVIDER=ollama     LLM_BASE_URL=http://my-gpu-vm:11434   # remote Ollama
 ```
+
+Vertex AI needs no API key: run `gcloud auth application-default login` once, and make sure the
+Vertex AI API (`aiplatform.googleapis.com`) is enabled on the project.
 
 ## API
 
@@ -144,7 +148,7 @@ backend/app/
   prompts.py          prompts (email fenced as untrusted data)
   learning/           Thompson-sampling bandit, reward model, edit reward
   retrieval/          embedders, hybrid index, label graph, knowledge base
-  llm/providers.py    Ollama, Gemini, Claude, OpenAI-compatible, fake
+  llm/providers.py    Ollama, Gemini, Vertex AI, Claude, OpenAI-compatible, fake
 extension/            MV3 extension (src/, tests/, icons/)
 eval/                 benchmark runner and metrics
 training/             SFT + DPO LoRA fine-tuning on your own preferences

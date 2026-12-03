@@ -2,7 +2,8 @@
 
 Every provider talks plain HTTP through httpx, so no vendor SDKs are required:
   - ollama     local models (default, fully private)
-  - gemini     Google Gemini API
+  - gemini     Google Gemini API (API key)
+  - vertex     Gemini on Vertex AI, billed to a Google Cloud project (uses gcloud credentials)
   - anthropic  Claude via the Messages API
   - openai     any OpenAI-compatible server (OpenAI, LM Studio, vLLM, Groq, ...)
   - fake       deterministic offline provider used by tests and the eval smoke run
@@ -12,7 +13,10 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
+import os
 import re
+import shutil
+import subprocess
 import time
 from abc import ABC, abstractmethod
 from collections import deque
@@ -124,6 +128,24 @@ class OllamaProvider(LLMProvider):
             return False
 
 
+def _gemini_payload(system: str, user: str, json_mode: bool, temperature: float, max_tokens: int) -> dict:
+    config: dict = {"temperature": temperature, "maxOutputTokens": max_tokens}
+    if json_mode:
+        config["responseMimeType"] = "application/json"
+    return {
+        "systemInstruction": {"parts": [{"text": system}]},
+        "contents": [{"role": "user", "parts": [{"text": user}]}],
+        "generationConfig": config,
+    }
+
+
+def _gemini_text(data: dict) -> str:
+    try:
+        return "".join(p.get("text", "") for p in data["candidates"][0]["content"]["parts"])
+    except (KeyError, IndexError) as exc:
+        raise LLMError(f"Unexpected Gemini response: {str(data)[:300]}") from exc
+
+
 class GeminiProvider(LLMProvider):
     name = "gemini"
     default_model = "gemini-2.5-flash"
@@ -132,20 +154,78 @@ class GeminiProvider(LLMProvider):
         if not self.api_key:
             raise LLMError("Set LLM_API_KEY (or GEMINI_API_KEY) to use Gemini")
         base = self.base_url or "https://generativelanguage.googleapis.com/v1beta"
-        config: dict = {"temperature": temperature, "maxOutputTokens": max_tokens}
-        if json_mode:
-            config["responseMimeType"] = "application/json"
-        payload = {
-            "systemInstruction": {"parts": [{"text": system}]},
-            "contents": [{"role": "user", "parts": [{"text": user}]}],
-            "generationConfig": config,
-        }
+        payload = _gemini_payload(system, user, json_mode, temperature, max_tokens)
         data = await self._post(f"{base}/models/{self.model}:generateContent", payload,
                                 {"x-goog-api-key": self.api_key})
-        try:
-            return "".join(p.get("text", "") for p in data["candidates"][0]["content"]["parts"])
-        except (KeyError, IndexError) as exc:
-            raise LLMError(f"Unexpected Gemini response: {str(data)[:300]}") from exc
+        return _gemini_text(data)
+
+
+def _gcloud(*args: str) -> str:
+    exe = shutil.which("gcloud")
+    if not exe:
+        return ""
+    try:
+        out = subprocess.run([exe, *args], capture_output=True, text=True, timeout=30, check=True)
+    except (subprocess.SubprocessError, OSError):
+        return ""
+    return out.stdout.strip()
+
+
+class VertexProvider(LLMProvider):
+    """Gemini through Vertex AI, so usage is billed to a Google Cloud project (and its credits).
+
+    Project: VERTEX_PROJECT or GOOGLE_CLOUD_PROJECT, else the gcloud default project.
+    Region: VERTEX_LOCATION (default "global").
+    Auth: LLM_API_KEY if it holds an OAuth access token, else `gcloud auth application-default
+    print-access-token` (run `gcloud auth application-default login` once). Tokens are cached ~45 min.
+    """
+
+    name = "vertex"
+    default_model = "gemini-2.5-flash"
+    _TOKEN_TTL = 45 * 60
+
+    def __init__(self, *args, project: str = "", location: str = "", **kwargs):
+        super().__init__(*args, **kwargs)
+        self.project = project or os.environ.get("VERTEX_PROJECT") or os.environ.get("GOOGLE_CLOUD_PROJECT", "")
+        self.location = location or os.environ.get("VERTEX_LOCATION", "global")
+        self._token = ""
+        self._token_at = 0.0
+
+    async def _access_token(self) -> str:
+        if self.api_key:
+            return self.api_key
+        if self._token and time.monotonic() - self._token_at < self._TOKEN_TTL:
+            return self._token
+        token = await asyncio.to_thread(_gcloud, "auth", "application-default", "print-access-token")
+        if not token:
+            token = await asyncio.to_thread(_gcloud, "auth", "print-access-token")
+        if not token:
+            raise LLMError("No Google Cloud credentials. Run: gcloud auth application-default login")
+        self._token, self._token_at = token, time.monotonic()
+        return token
+
+    def endpoint(self) -> str:
+        host = "aiplatform.googleapis.com" if self.location == "global" else f"{self.location}-aiplatform.googleapis.com"
+        base = self.base_url or f"https://{host}/v1"
+        return (f"{base}/projects/{self.project}/locations/{self.location}"
+                f"/publishers/google/models/{self.model}:generateContent")
+
+    async def _complete(self, system, user, json_mode, temperature, max_tokens):
+        if not self.project:
+            self.project = await asyncio.to_thread(_gcloud, "config", "get-value", "project")
+        if not self.project:
+            raise LLMError("Set VERTEX_PROJECT (or GOOGLE_CLOUD_PROJECT) to your Google Cloud project ID")
+        payload = _gemini_payload(system, user, json_mode, temperature, max_tokens)
+        for attempt in range(2):
+            token = await self._access_token()
+            headers = {"Authorization": f"Bearer {token}", "x-goog-user-project": self.project}
+            try:
+                return _gemini_text(await self._post(self.endpoint(), payload, headers))
+            except httpx.HTTPStatusError as exc:
+                if exc.response.status_code != 401 or self.api_key or attempt:
+                    raise
+                self._token = ""  # token expired: fetch a fresh one and try once more
+        raise LLMError("unreachable")
 
 
 class AnthropicProvider(LLMProvider):
@@ -229,6 +309,7 @@ def _between(text: str, start: str, end: str) -> str:
 PROVIDERS: dict[str, type[LLMProvider]] = {
     "ollama": OllamaProvider,
     "gemini": GeminiProvider,
+    "vertex": VertexProvider,
     "anthropic": AnthropicProvider,
     "claude": AnthropicProvider,
     "openai": OpenAICompatProvider,
