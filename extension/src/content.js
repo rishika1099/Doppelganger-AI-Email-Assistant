@@ -33,10 +33,10 @@
       host.style.cssText = "display:flex;justify-content:flex-end;margin:4px 8px;";
       const shadow = host.attachShadow({ mode: "open" });
       shadow.innerHTML = `<style>
-        button{font:500 12px system-ui,sans-serif;border:1px solid #c7d2fe;background:#eef2ff;color:#3730a3;
+        button{font:500 12px system-ui,sans-serif;border:1px solid #cfe3bf;background:#f0f6ea;color:#2f5a20;
           border-radius:999px;padding:5px 12px;cursor:pointer}
-        button:hover{background:#e0e7ff}</style>
-        <button type="button" title="Draft a reply (Alt+Shift+R)">✨ Ask Doppelgänger</button>`;
+        button:hover{background:#e3efd8}</style>
+        <button type="button" title="Draft a reply (Alt+Shift+R)">🧌 Ask Doppelgänger</button>`;
       shadow.querySelector("button").addEventListener("click", (e) => {
         e.preventDefault();
         lastEditor = editor;
@@ -74,7 +74,7 @@
         font:13px/1.45 system-ui,-apple-system,sans-serif;border:1px solid #e5e7eb;border-radius:14px;
         box-shadow:0 12px 40px rgba(0,0,0,.18);overflow:hidden}
       header{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;
-        background:linear-gradient(90deg,#4f46e5,#7c3aed);color:#fff;font-weight:600}
+        background:linear-gradient(90deg,#3f6b2c,#7aaa52);color:#fff;font-weight:600}
       header button{background:none;border:0;color:#fff;font-size:18px;cursor:pointer}
       .body{padding:12px 14px;overflow:auto;display:flex;flex-direction:column;gap:10px}
       .row{display:flex;gap:8px}
@@ -82,7 +82,7 @@
       input{flex:1}
       textarea{width:100%;box-sizing:border-box;min-height:170px;resize:vertical}
       .btn{font:inherit;font-weight:600;border-radius:8px;padding:7px 12px;cursor:pointer;border:1px solid #d1d5db;background:#fff}
-      .primary{background:#4f46e5;border-color:#4f46e5;color:#fff}
+      .primary{background:#4d7a35;border-color:#4d7a35;color:#fff}
       .btn:disabled{opacity:.6;cursor:default}
       .chips{display:flex;flex-wrap:wrap;gap:5px}
       .chip{font-size:11px;padding:2px 8px;border-radius:999px;background:#f3f4f6;color:#374151}
@@ -94,7 +94,7 @@
       .err{background:#fef2f2;color:#991b1b;border-radius:8px;padding:8px}
       details{font-size:12px;color:#374151}
       details li{margin:4px 0}
-      .spin{display:inline-block;width:12px;height:12px;border:2px solid #c7d2fe;border-top-color:#4f46e5;
+      .spin{display:inline-block;width:12px;height:12px;border:2px solid #cfe3bf;border-top-color:#4d7a35;
         border-radius:50%;animation:s 0.8s linear infinite;vertical-align:-2px;margin-right:6px}
       @keyframes s{to{transform:rotate(360deg)}}
     </style>

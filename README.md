@@ -8,7 +8,7 @@ using Graph RAG over your past replies, and **keeps learning from the edits you 
 
 ```mermaid
 flowchart TB
-    U["📧 Gmail / Outlook<br/>✨ Ask Doppelgänger: tone + steer"]
+    U["📧 Gmail / Outlook<br/>🧌 Ask Doppelgänger: tone + steer"]
 
     subgraph API["FastAPI backend"]
         R["1. Hybrid retrieval<br/>embeddings + BM25, RRF fusion"]
@@ -93,7 +93,7 @@ Optional: `pip install -e ".[embeddings]"` for sentence-transformer embeddings (
 hashing embedder is used).
 
 **Extension:** open `chrome://extensions`, turn on Developer mode, click **Load unpacked** and pick the `extension/` folder.
-Open an email, then click **✨ Ask Doppelgänger** above the reply box (or press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd>).
+Open an email, then click **🧌 Ask Doppelgänger** above the reply box (or press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd>).
 
 **Docker:** `docker compose up` (backend + Ollama).
 
