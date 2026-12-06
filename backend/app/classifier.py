@@ -70,7 +70,7 @@ async def classify(
         artifacts = normalize_labels(data.get("artifacts"), allowed_artifacts)
         topic = str(data.get("topic") or h_topic)[:60]
     except Exception as exc:  # noqa: BLE001 - fall back rather than fail the request
-        logger.warning("LLM classification failed (%s); using heuristic labels", exc)
+        logger.warning("LLM classification failed (%s); using heuristic labels", type(exc).__name__)
         return Classification(intents=h_intents, artifacts=h_artifacts, topic=h_topic, method="heuristic-fallback",
                               agreement=0.5)
 

@@ -210,6 +210,7 @@
           artifacts: lastResult?.artifacts || [],
           topic: lastResult?.topic || "",
           draft_id: lastResult?.draft_id || "",
+          save_as_example: true,
         },
       });
       save.textContent = res.ok

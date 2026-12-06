@@ -79,6 +79,11 @@ class Settings:
     def state_dir(self) -> Path:
         return self.user_examples_path.parent / "state"
 
+    # Privacy: DPO preference pairs store full prompts (email text) on disk; minimizing strips
+    # addresses, links and phone numbers before the model sees the email (useful with hosted models).
+    preference_logging: bool = True
+    minimize_prompts: bool = False
+
     # Server
     api_token: str = ""  # if set, requests must send X-API-Key
     cors_origins: tuple[str, ...] = ()
@@ -94,6 +99,8 @@ class Settings:
         data_dir = Path(_env("DATA_DIR", str(ROOT_DIR / "data")))
         origins = tuple(o.strip() for o in _env("CORS_ORIGINS", "").split(",") if o.strip())
         return cls(
+            preference_logging=_env("PREFERENCE_LOGGING", "true").lower() not in ("0", "false", "no"),
+            minimize_prompts=_env("MINIMIZE_PROMPTS", "false").lower() in ("1", "true", "yes"),
             llm_provider=_env("LLM_PROVIDER", "ollama").lower(),
             llm_model=_env("LLM_MODEL", ""),
             llm_base_url=_env("LLM_BASE_URL", ""),

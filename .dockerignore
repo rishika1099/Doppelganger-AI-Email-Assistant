@@ -1,0 +1,10 @@
+.git
+.venv
+.env
+__pycache__
+.pytest_cache
+config/profile.yaml
+data/user_examples.jsonl
+data/state
+eval/results
+runs

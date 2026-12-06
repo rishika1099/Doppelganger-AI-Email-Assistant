@@ -57,7 +57,7 @@ flowchart TB
 | Personal data | hard-coded in code and dataset | one git-ignored `config/profile.yaml` |
 | Extension | polling, first message only | MutationObserver, whole thread, tone and steer controls, sources, keyboard shortcut, shadow-DOM UI |
 | Providers | Ollama / Gemini (SDKs) | Ollama, Gemini, Vertex AI, Claude, OpenAI-compatible (plain HTTP), plus an offline `fake` provider |
-| Quality | manual | 45 Python + 4 JS tests, ruff, CI, and an offline eval that gates on artifact F1 |
+| Quality | manual | Python and JavaScript tests, ruff, CI, and an offline eval that gates on artifact F1 |
 
 ## How it learns (RL and friends)
 
@@ -163,3 +163,12 @@ With Ollama nothing leaves your machine. Your profile, saved examples, bandit st
 git-ignored. Email text is passed to the model as fenced, untrusted data, and the model is told never to
 follow instructions inside it. The backend binds to localhost and only accepts browser requests from
 `chrome-extension://` origins.
+
+- The extension sends nothing until you tick **Allow sending emails to this backend** in its popup, and it
+  saves an example only when you click **Save as example**.
+- Settings stay in local extension storage (not synced to your Google account), the API token is never
+  exposed to the Gmail or Outlook page, and any backend that is not on localhost must use HTTPS.
+- Error messages never echo email text or the model's raw response.
+- Using a hosted model instead of Ollama? Set `MINIMIZE_PROMPTS=true` to strip email addresses, links and
+  phone numbers before the email reaches the provider, and `PREFERENCE_LOGGING=false` to stop writing full
+  prompts to `data/state/preferences.jsonl`.

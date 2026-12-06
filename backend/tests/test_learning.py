@@ -72,6 +72,7 @@ async def test_feedback_updates_bandit_and_logs_preferences(settings, llm):
     from app.main import build_pipeline
 
     settings.strategy = ""  # let the bandit choose
+    settings.preference_logging = True
     pipe = build_pipeline(settings, llm)
     resp = await pipe.generate(REQ)
     final = resp.draft_reply.replace("Hi", "Hey") + "\nP.S. Looking forward to it!"
@@ -92,3 +93,30 @@ def test_learning_endpoint(client):
     info = client.get("/api/learning").json()
     assert info["strategies"]["balanced"]["pulls"] == 1
     assert info["preference_pairs"] == 0  # unchanged drafts are not preference pairs
+
+
+async def test_preference_logging_can_be_turned_off(settings, llm):
+    from app.main import build_pipeline
+
+    settings.strategy = ""
+    settings.preference_logging = False
+    pipe = build_pipeline(settings, llm)
+    resp = await pipe.generate(REQ)
+    assert pipe.learn_from_feedback(FeedbackRequest(body=REQ.body, final_reply="Totally rewritten by hand.",
+                                                    draft_id=resp.draft_id)) is not None  # bandit still learns
+    assert not pipe.preferences_path.exists()
+
+
+async def test_minimize_prompts_strips_contact_details(settings, llm):
+    from app.main import build_pipeline
+
+    req = EmailRequest(subject="Call me", sender="Jane Doe <jane@acme.com>",
+                       body="Ring +1 (212) 555-1234 or join https://secret.example/room, or mail jane@acme.com")
+    settings.minimize_prompts = False
+    await build_pipeline(settings, llm).generate(req)
+    assert "555-1234" in str(llm.calls[-1])  # off by default: the model sees the email as-is
+
+    settings.minimize_prompts = True
+    await build_pipeline(settings, llm).generate(req)
+    prompt = str(llm.calls[-1])
+    assert all(s not in prompt for s in ("555-1234", "secret.example/room", "jane@acme.com"))

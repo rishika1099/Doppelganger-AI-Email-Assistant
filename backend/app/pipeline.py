@@ -95,6 +95,11 @@ class ReplyPipeline:
         t0 = time.perf_counter()
         s = self.settings
         body = clean_email_text(req.body)
+        if self.settings.minimize_prompts:
+            from app.privacy import minimize_request
+
+            req = minimize_request(req)
+            body = clean_email_text(req.body)
         query = f"{req.subject}\n{body}".strip()
 
         # 1. Semantic neighbours (also used as kNN votes by the classifier)
@@ -145,6 +150,10 @@ class ReplyPipeline:
         if req.user_name and req.user_name != self.profile.name:
             system += f"\nThe reply is from {req.user_name}."
         n = max(1, min(strategy.n_candidates, s.max_candidates))
+        if s.minimize_prompts:
+            from app.privacy import minimize_text
+
+            system, prompt = minimize_text(system), minimize_text(prompt)
         raw = await asyncio.gather(
             *[self.llm.complete(system, prompt, temperature=strategy.temperature, max_tokens=700) for _ in range(n)],
             return_exceptions=True,
@@ -206,7 +215,8 @@ class ReplyPipeline:
             candidates_considered=len(scored),
         )
         self._pending[resp.draft_id] = {"strategy": strategy.name, "topic": labels.topic, "draft": guarded.text,
-                                        "system": system, "prompt": prompt}
+                                        "system": system if s.preference_logging else "",
+                                        "prompt": prompt if s.preference_logging else ""}
         if len(self._pending) > 500:
             self._pending.popitem(last=False)
         self._cache[key] = resp
@@ -216,12 +226,14 @@ class ReplyPipeline:
 
     def learn_from_feedback(self, fb: FeedbackRequest) -> tuple[float, str] | None:
         """Online RL update: reward the strategy that produced the draft, log a DPO preference pair."""
+        if not self.settings.learning:
+            return None
         pending = self._pending.pop(fb.draft_id, None) if fb.draft_id else None
         if not pending:
             return None
         reward = round(edit_reward(pending["draft"], fb.final_reply), 4)
         self.bandit.update(pending["strategy"], reward, pending["topic"])
-        if reward < 0.98:  # the user changed something: (prompt, chosen=final, rejected=draft)
+        if self.settings.preference_logging and reward < 0.98:  # the user changed something: (prompt, chosen=final, rejected=draft)
             self.preferences_path.parent.mkdir(parents=True, exist_ok=True)
             with self.preferences_path.open("a", encoding="utf-8") as f:
                 f.write(json.dumps({"system": pending["system"], "prompt": pending["prompt"],

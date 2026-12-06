@@ -87,7 +87,7 @@ def test_feedback_is_learned(client, settings):
         "subject": "Coffee chat about quantum widgets",
         "body": "Want to grab coffee and talk about quantum widgets?",
         "final_reply": "Hi Sam,\n\nQuantum widgets, yes please! Pick a time: https://calendly.com/your-handle/30min\n\nBest regards,\nRishika",
-        "intents": ["schedule"], "artifacts": ["calendly"],
+        "intents": ["schedule"], "artifacts": ["calendly"], "save_as_example": True,
     })
     assert r.status_code == 200
     assert r.json()["total_examples"] == before + 1
@@ -121,4 +121,4 @@ def test_llm_error_maps_to_502(settings):
 
     with TestClient(create_app(settings, Broken())) as c:
         r = c.post("/api/generate-reply", json=REQ)
-        assert r.status_code == 502 and "model offline" in r.json()["detail"]
+        assert r.status_code == 502 and "model offline" not in r.json()["detail"]

@@ -94,7 +94,7 @@ class FeedbackRequest(BaseModel):
     artifacts: list[str] = []
     topic: str = ""
     draft_id: str = Field("", description="draft_id from /generate-reply; lets the bandit learn from your edits")
-    save_as_example: bool = True
+    save_as_example: bool = False
 
 
 class FeedbackResponse(BaseModel):

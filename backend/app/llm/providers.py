@@ -75,11 +75,11 @@ class LLMProvider(ABC):
                 last_exc = exc
                 status = exc.response.status_code
                 if status not in (429, 500, 502, 503, 504, 529):
-                    raise LLMError(f"{self.name} returned HTTP {status}: {exc.response.text[:300]}") from exc
+                    raise LLMError(f"{self.name} returned HTTP {status}: request rejected") from exc
             except (httpx.TransportError, httpx.TimeoutException) as exc:
                 last_exc = exc
             await asyncio.sleep(1.5 * (2**attempt))
-        raise LLMError(f"{self.name} request failed after retries: {last_exc}")
+        raise LLMError(f"{self.name} request failed after retries: {type(last_exc).__name__}")
 
     @abstractmethod
     async def _complete(self, system: str, user: str, json_mode: bool, temperature: float,
@@ -90,7 +90,7 @@ class LLMProvider(ABC):
             out = await asyncio.wait_for(self.complete("Reply with OK.", "ping", max_tokens=5), timeout=20)
             return bool(out)
         except Exception as exc:  # noqa: BLE001 - health must never raise
-            logger.warning("LLM health check failed: %s", exc)
+            logger.warning("LLM health check failed: %s", type(exc).__name__)
             return False
 
     async def _post(self, url: str, payload: dict, headers: dict | None = None) -> dict:
@@ -124,7 +124,7 @@ class OllamaProvider(LLMProvider):
                 names = {m.get("name", "") for m in resp.json().get("models", [])}
                 return any(n == self.model or n.split(":")[0] == self.model.split(":")[0] for n in names)
         except Exception as exc:  # noqa: BLE001
-            logger.warning("Ollama health check failed: %s", exc)
+            logger.warning("Ollama health check failed: %s", type(exc).__name__)
             return False
 
 
@@ -143,7 +143,7 @@ def _gemini_text(data: dict) -> str:
     try:
         return "".join(p.get("text", "") for p in data["candidates"][0]["content"]["parts"])
     except (KeyError, IndexError) as exc:
-        raise LLMError(f"Unexpected Gemini response: {str(data)[:300]}") from exc
+        raise LLMError("Unexpected Gemini response format") from exc
 
 
 class GeminiProvider(LLMProvider):

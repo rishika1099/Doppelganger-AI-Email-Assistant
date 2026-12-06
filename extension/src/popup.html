@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <title>Doppelgänger</title>
   <style>
-    body{width:320px;margin:0;font:13px/1.45 system-ui,-apple-system,sans-serif;color:#111827}
+    body{width:360px;margin:0;font:13px/1.45 system-ui,-apple-system,sans-serif;color:#111827}
     header{padding:12px 14px;background:linear-gradient(90deg,#4f46e5,#7c3aed);color:#fff;font-weight:600}
     main{padding:12px 14px;display:flex;flex-direction:column;gap:10px}
     label{display:flex;flex-direction:column;gap:4px;font-weight:500}
@@ -25,6 +25,9 @@
     <div id="status">Checking backend…</div>
     <label>Backend API URL<input id="apiUrl" type="text" placeholder="http://localhost:8001/api"></label>
     <label>API token (optional)<input id="apiToken" type="password" placeholder="matches API_TOKEN in .env"></label>
+    <p class="muted">Drafting sends the open email to the backend above, which passes it to the model set in its .env. With Ollama, nothing leaves your computer. Examples are saved only when you click Save as example.</p>
+    <label class="inline"><input id="processingConsent" type="checkbox"> Allow sending emails to this backend</label>
+    <label class="inline"><input id="includeThread" type="checkbox"> Include earlier messages in the thread</label>
     <label>Default tone
       <select id="defaultTone">
         <option value="default">Your usual tone</option><option value="formal">Formal</option>

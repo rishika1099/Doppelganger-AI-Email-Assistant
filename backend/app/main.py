@@ -73,7 +73,7 @@ def create_app(settings: Settings | None = None, llm: LLMProvider | None = None)
 
     @app.exception_handler(LLMError)
     async def llm_error(_: Request, exc: LLMError):
-        return JSONResponse(status_code=502, content={"detail": f"LLM error: {exc}"})
+        return JSONResponse(status_code=502, content={"detail": "The model service is unavailable. Please try again."})
 
     @app.get("/api/health", response_model=HealthResponse)
     async def health(p: ReplyPipeline = Depends(pipeline)):
