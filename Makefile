@@ -1,6 +1,6 @@
 PY ?= .venv/bin/python
 
-.PHONY: install dev test lint eval eval-fake run icons
+.PHONY: install dev test lint eval eval-fake run
 install:
 	uv venv .venv && uv pip install -p $(PY) -e ".[dev]"
 run:
@@ -13,5 +13,3 @@ eval:
 	$(PY) -m eval.run_eval
 eval-fake:
 	EMBEDDING_BACKEND=hashing $(PY) -m eval.run_eval --provider fake
-icons:
-	$(PY) extension/icons/make_icons.py
