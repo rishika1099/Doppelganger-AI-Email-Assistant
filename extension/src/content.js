@@ -122,9 +122,24 @@
     return { host, root };
   }
 
+  // Open the panel beside the reply box (right of it if there is room, otherwise over its right edge).
+  function placeNear(host, editor) {
+    if (!editor) return;
+    const r = editor.getBoundingClientRect();
+    const w = 400, gap = 12, pad = 8;
+    let left = r.right + gap + w <= innerWidth - pad ? r.right + gap : r.right - w;
+    left = Math.max(pad, Math.min(left, innerWidth - w - pad));
+    const h = host.offsetHeight || 300;
+    const top = Math.max(pad, Math.min(r.top - 40, innerHeight - h - pad));
+    host.style.right = host.style.bottom = "auto";
+    host.style.left = `${left}px`;
+    host.style.top = `${top}px`;
+  }
+
   async function openPanel() {
     if (!panel || !panel.host.isConnected) {
       panel = buildPanel();
+      placeNear(panel.host, currentEditor());
       const res = await send({ type: "settings" });
       if (res.ok) panel.root.querySelector(".tone").value = res.data.defaultTone || "default";
     }
