@@ -24,24 +24,65 @@
     });
 
   // ---------- editor buttons ----------
+  const BTN_STYLE = `<style>
+        button{font:500 12px system-ui,sans-serif;border:1px solid #cfe3bf;background:#f0f6ea;color:#2f5a20;
+          border-radius:999px;padding:5px 12px;cursor:pointer}
+        button:hover{background:#e3efd8}</style>`;
+
+  function makeButton(onClick, css) {
+    const host = document.createElement("div");
+    host.style.cssText = css;
+    const shadow = host.attachShadow({ mode: "open" });
+    shadow.innerHTML = `${BTN_STYLE}<button type="button" title="Draft a reply (Alt+Shift+R)">🧌 Ask Doppelgänger</button>`;
+    shadow.querySelector("button").addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      onClick();
+    });
+    return host;
+  }
+
+  // Wait for a new visible reply editor after clicking the mail client's own Reply button.
+  function waitForEditor(timeoutMs = 4000) {
+    return new Promise((resolve) => {
+      const start = Date.now();
+      const tick = () => {
+        const ed = [...document.querySelectorAll(adapter.editorSelector)].find(visible);
+        if (ed || Date.now() - start > timeoutMs) return resolve(ed || null);
+        setTimeout(tick, 100);
+      };
+      tick();
+    });
+  }
+
   function attachButtons() {
+    if (adapter.replyButtonSelector) {
+      for (const reply of document.querySelectorAll(adapter.replyButtonSelector)) {
+        if (reply.hasAttribute(BTN_ATTR) || !visible(reply)) continue;
+        reply.setAttribute(BTN_ATTR, "1");
+        const host = makeButton(async () => {
+          // Gmail listens for the full mouse sequence, not just click.
+          for (const type of ["mousedown", "mouseup", "click"]) {
+            reply.dispatchEvent(new MouseEvent(type, { bubbles: true, cancelable: true, view: window }));
+          }
+          const ed = await waitForEditor();
+          if (ed) {
+            lastEditor = ed;
+            ed.focus();
+          }
+          openPanel();
+        }, "display:inline-block;vertical-align:middle;margin-left:8px;");
+        reply.parentElement?.appendChild(host);
+      }
+    }
     for (const editor of document.querySelectorAll(adapter.editorSelector)) {
       if (editor.hasAttribute(BTN_ATTR) || !visible(editor)) continue;
       editor.setAttribute(BTN_ATTR, "1");
       editor.addEventListener("focus", () => (lastEditor = editor));
-      const host = document.createElement("div");
-      host.style.cssText = "display:flex;justify-content:flex-end;margin:4px 8px;";
-      const shadow = host.attachShadow({ mode: "open" });
-      shadow.innerHTML = `<style>
-        button{font:500 12px system-ui,sans-serif;border:1px solid #cfe3bf;background:#f0f6ea;color:#2f5a20;
-          border-radius:999px;padding:5px 12px;cursor:pointer}
-        button:hover{background:#e3efd8}</style>
-        <button type="button" title="Draft a reply (Alt+Shift+R)">🧌 Ask Doppelgänger</button>`;
-      shadow.querySelector("button").addEventListener("click", (e) => {
-        e.preventDefault();
+      const host = makeButton(() => {
         lastEditor = editor;
         openPanel();
-      });
+      }, "display:flex;justify-content:flex-end;margin:4px 8px;");
       editor.parentElement?.insertBefore(host, editor);
     }
   }

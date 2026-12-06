@@ -35,6 +35,8 @@
     name: "gmail",
     matches: (host) => host === "mail.google.com",
     editorSelector: 'div[contenteditable="true"][role="textbox"]',
+    // The Reply button under the last message of an open thread.
+    replyButtonSelector: "span.ams.bkH",
     extractThread(doc) {
       const subject = doc.querySelector("h2.hP")?.innerText?.trim() || "";
       const messages = [];
