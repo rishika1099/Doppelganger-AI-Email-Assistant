@@ -159,3 +159,13 @@ async def test_vertex_provider_builds_request_and_refreshes_token(monkeypatch):
     assert payload["generationConfig"]["responseMimeType"] == "application/json"
     assert providers.build_provider("vertex", project="p", location="us-central1").endpoint().startswith(
         "https://us-central1-aiplatform.googleapis.com/v1/projects/p/locations/us-central1/")
+
+
+@pytest.mark.parametrize("draft", [
+    "Hi,\n\nHere's my resume.\n\nLooking forward to it,\nRishika\n\nBest,\nRishika",
+    "Hi,\n\nHere's my resume.\n\nLooking forward to it,\nRishika",
+])
+def test_reply_never_signs_off_twice(profile, draft):
+    out = finalize_reply(draft, profile, [], "").text
+    assert out.endswith("Looking forward to it,\nRishika") and out.count("Rishika") == 1
+    assert "Here's my resume." in out

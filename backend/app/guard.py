@@ -103,11 +103,28 @@ _SIGNOFF = re.compile(
 )
 
 
+def _own_closing(text: str, profile: Profile) -> re.Match | None:
+    """A closing the model wrote itself, e.g. "Looking forward to it,\\nRishika"."""
+    names = "|".join(re.escape(n) for n in {profile.name, profile.full_name} if n)
+    if not names:
+        return None
+    return re.search(rf"\n[ \t]*([^\n]{{1,40}}[,!])[ \t]*\n[ \t]*(?:{names})[ \t]*$", text.rstrip())
+
+
 def _split_signoff(text: str, profile: Profile) -> tuple[str, str]:
-    """Split off the closing ("Best,\\nRishika") and replace it with the profile signature."""
-    if text.rstrip().endswith(profile.signature.strip()):
-        return text.rstrip()[: -len(profile.signature.strip())], profile.signature
-    m = _SIGNOFF.search(text)
-    if m and len(text) - m.start() < 80:
-        return text[: m.start()], profile.signature
-    return text, profile.signature
+    """Split off the closing ("Best,\\nRishika") and replace it with the profile signature.
+
+    If the model also wrote its own named closing just before it, keep that one and drop the
+    duplicate, so a reply never signs off twice.
+    """
+    body, signoff = text, profile.signature
+    if body.rstrip().endswith(profile.signature.strip()):
+        body = body.rstrip()[: -len(profile.signature.strip())]
+    else:
+        m = _SIGNOFF.search(body)
+        if m and len(body) - m.start() < 80:
+            body = body[: m.start()]
+    own = _own_closing(body, profile)
+    if own:
+        body, signoff = body[: own.start()], f"{own.group(1).strip()}\n{profile.name}"
+    return body, signoff
