@@ -1,11 +1,14 @@
 # Icons
 
-The extension icons are the troll emoji (U+1F9CC) from
-[Noto Emoji](https://github.com/googlefonts/noto-emoji) by Google, file
-`2D/png/512/emoji_u1f9cc.png`, used under the
-[Apache License 2.0](https://github.com/googlefonts/noto-emoji/blob/main/LICENSE).
-They were resized to 16, 48 and 128 px with no other changes:
+The extension icon shows a person and their AI twin. It is based on a twin-avatar icon supplied by the
+project owner, edited for Doppelgänger: black outlines, eye highlights and rosier blush. The full-size
+source is `design/twin-icon-cute.png` (512 px, transparent background).
 
-```bash
-for n in 16 48 128; do sips -z $n $n emoji_u1f9cc.png --out icon$n.png; done
+The three sizes were made from that source with a Lanczos resize:
+
+```python
+from PIL import Image
+im = Image.open("design/twin-icon-cute.png")
+for n in (16, 48, 128):
+    im.resize((n, n), Image.LANCZOS).save(f"extension/icons/icon{n}.png")
 ```
