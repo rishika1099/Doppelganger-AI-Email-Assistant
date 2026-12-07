@@ -117,7 +117,8 @@
         font:13px/1.45 system-ui,-apple-system,sans-serif;border:1px solid #e5e7eb;border-radius:14px;
         box-shadow:0 12px 40px rgba(0,0,0,.18);overflow:hidden}
       header{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;
-        background:linear-gradient(90deg,#3f6b2c,#7aaa52);color:#fff;font-weight:600}
+        background:linear-gradient(90deg,#3f6b2c,#7aaa52);color:#fff;font-weight:600;cursor:move;user-select:none;
+        touch-action:none}
       header button{background:none;border:0;color:#fff;font-size:18px;cursor:pointer}
       .body{padding:12px 14px;overflow:auto;display:flex;flex-direction:column;gap:10px}
       .row{display:flex;gap:8px}
@@ -157,6 +158,7 @@
       </div>
     </div>`;
     root.querySelector(".close").onclick = () => host.remove();
+    makeDraggable(host, root.querySelector("header"));
     root.querySelector(".gen").onclick = () => generate(root, false);
     root.querySelector(".instr").addEventListener("keydown", (e) => {
       if (e.key === "Enter") generate(root, true);
@@ -177,6 +179,33 @@
     host.style.right = host.style.bottom = "auto";
     host.style.left = `${left}px`;
     host.style.top = `${top}px`;
+  }
+
+  // Drag the panel around by its header; it always stays on screen.
+  function makeDraggable(host, handle) {
+    handle.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0 || e.target.closest("button")) return;
+      e.preventDefault();
+      const r = host.getBoundingClientRect();
+      const dx = e.clientX - r.left;
+      const dy = e.clientY - r.top;
+      handle.setPointerCapture(e.pointerId);
+      const move = (ev) => {
+        const left = Math.min(Math.max(ev.clientX - dx, 0), innerWidth - r.width);
+        const top = Math.min(Math.max(ev.clientY - dy, 0), innerHeight - 40);
+        host.style.right = host.style.bottom = "auto";
+        host.style.left = `${left}px`;
+        host.style.top = `${top}px`;
+      };
+      const up = () => {
+        handle.removeEventListener("pointermove", move);
+        handle.removeEventListener("pointerup", up);
+        handle.removeEventListener("pointercancel", up);
+      };
+      handle.addEventListener("pointermove", move);
+      handle.addEventListener("pointerup", up);
+      handle.addEventListener("pointercancel", up);
+    });
   }
 
   async function openPanel() {
