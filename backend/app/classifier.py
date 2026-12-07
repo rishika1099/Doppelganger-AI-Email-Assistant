@@ -9,7 +9,14 @@ from app.profile import Profile
 from app.prompts import CLASSIFY_SYSTEM, classify_prompt
 from app.retrieval.graph import Example
 from app.schemas import Classification
-from app.taxonomy import ARTIFACT_KEYS, INTENTS, RESUME_KEYS, keyword_artifacts, keyword_intents, normalize_labels
+from app.taxonomy import (
+    ARTIFACT_KEYS,
+    INTENTS,
+    RESUME_KEYS,
+    keyword_artifacts,
+    keyword_intents,
+    normalize_labels,
+)
 
 logger = logging.getLogger(__name__)
 
