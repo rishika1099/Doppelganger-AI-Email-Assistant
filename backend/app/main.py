@@ -7,7 +7,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
 
 from app import __version__
 from app.config import Settings
@@ -92,6 +92,15 @@ def create_app(settings: Settings | None = None, llm: LLMProvider | None = None)
     @app.get("/api/profile", dependencies=[Depends(require_token)])
     async def profile(p: ReplyPipeline = Depends(pipeline)):
         return p.profile.public_view()
+
+    @app.get("/api/attachments/{key}", dependencies=[Depends(require_token)])
+    async def attachment(key: str, p: ReplyPipeline = Depends(pipeline)):
+        # Only files named in the profile are served; the key is never used as a path.
+        art = p.profile.artifacts.get(key)
+        if art is None or not art.attachable:
+            raise HTTPException(status_code=404, detail="No file for this artifact.")
+        return FileResponse(art.file, filename=art.file.name, media_type="application/pdf"
+                            if art.file.suffix.lower() == ".pdf" else None)
 
     @app.post("/api/classify", response_model=Classification, dependencies=[Depends(require_token)])
     async def classify_email(req: EmailRequest, p: ReplyPipeline = Depends(pipeline)):

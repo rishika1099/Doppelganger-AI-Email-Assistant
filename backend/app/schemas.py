@@ -73,6 +73,7 @@ class ReplyResponse(BaseModel):
     auto_send: bool
     sources: Sources
     warnings: list[str] = []
+    attachments: list[str] = []  # artifact keys with a local file to attach (GET /api/attachments/{key})
     provider: str
     model: str
     latency_ms: int

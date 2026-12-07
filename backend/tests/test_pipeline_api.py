@@ -122,3 +122,24 @@ def test_llm_error_maps_to_502(settings):
     with TestClient(create_app(settings, Broken())) as c:
         r = c.post("/api/generate-reply", json=REQ)
         assert r.status_code == 502 and "model offline" not in r.json()["detail"]
+
+
+def test_resume_pdf_is_listed_and_served(settings, llm, tmp_path):
+    from app.main import create_app
+    from fastapi.testclient import TestClient
+
+    (tmp_path / "resumes").mkdir()
+    pdf = tmp_path / "resumes" / "ds.pdf"
+    pdf.write_bytes(b"%PDF-1.4 test")
+    text = settings.profile_path.read_text().replace(
+        "  ds_resume:\n", "  ds_resume:\n    file: resumes/ds.pdf\n", 1)
+    settings.profile_path = tmp_path / "profile.yaml"
+    settings.profile_path.write_text(text)
+    with TestClient(create_app(settings, llm)) as c:
+        body = c.post("/api/generate-reply", json=REQ).json()
+        assert body["attachments"] == ["ds_resume"]
+        r = c.get("/api/attachments/ds_resume")
+        assert r.status_code == 200 and r.content == pdf.read_bytes()
+        assert r.headers["content-type"] == "application/pdf"
+        assert c.get("/api/attachments/swe_resume").status_code == 404
+        assert c.get("/api/attachments/..%2Fprofile.yaml").status_code == 404

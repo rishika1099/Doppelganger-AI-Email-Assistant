@@ -93,7 +93,12 @@ Optional: `pip install -e ".[embeddings]"` for sentence-transformer embeddings (
 hashing embedder is used).
 
 **Extension:** open `chrome://extensions`, turn on Developer mode, click **Load unpacked** and pick the `extension/` folder.
-Open an email, then click **🧌 Ask Doppelgänger** above the reply box (or press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd>).
+Open an email, then click **🧌 Ask Doppelgänger** next to Gmail's Reply button (or press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd>
+in an open reply box). The panel opens beside the reply box.
+
+**Attachments:** give an artifact a `file:` in `config/profile.yaml` (for example a resume PDF in `config/resumes/`,
+which git ignores). When a draft uses that artifact, inserting it in Gmail also attaches the file by dropping it on
+the reply box. The link stays in the draft as a fallback.
 
 **Docker:** `docker compose up` (backend + Ollama).
 
@@ -121,6 +126,7 @@ Vertex AI API (`aiplatform.googleapis.com`) is enabled on the project.
 | POST | `/api/feedback` | `{body, final_reply, draft_id, ...}` updates the bandit, logs a preference pair and stores the example |
 | GET | `/api/learning` | bandit posteriors and preference-pair count |
 | GET | `/api/profile` | artifact labels for the UI |
+| GET | `/api/attachments/{key}` | the local file (e.g. resume PDF) set as `file:` on that artifact in the profile |
 
 Set `API_TOKEN` to require an `X-API-Key` header (put the same value in the extension popup).
 

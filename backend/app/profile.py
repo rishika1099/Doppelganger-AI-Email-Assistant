@@ -13,10 +13,15 @@ class Artifact:
     label: str
     value: str
     use_when: str = ""
+    file: Path | None = None  # optional local file (e.g. a resume PDF) to attach alongside the link
 
     @property
     def enabled(self) -> bool:
         return bool(self.value.strip())
+
+    @property
+    def attachable(self) -> bool:
+        return self.enabled and self.file is not None and self.file.is_file()
 
 
 @dataclass
@@ -32,13 +37,16 @@ class Profile:
     def load(cls, path: Path) -> Profile:
         raw = yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}
         artifacts = {}
+        base = Path(path).resolve().parent
         for key, spec in (raw.get("artifacts") or {}).items():
             spec = spec or {}
+            file = str(spec.get("file") or "").strip()
             artifacts[key] = Artifact(
                 key=key,
                 label=str(spec.get("label") or key.replace("_", " ").title()),
                 value=str(spec.get("value") or ""),
                 use_when=str(spec.get("use_when") or ""),
+                file=(base / file).resolve() if file else None,
             )
         name = str(raw.get("name") or "Rishika")
         return cls(

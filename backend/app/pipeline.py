@@ -191,6 +191,8 @@ class ReplyPipeline:
 
         resp = ReplyResponse(
             draft_reply=guarded.text,
+            attachments=[k for k in guarded.used_artifacts
+                         if k in self.profile.artifacts and self.profile.artifacts[k].attachable],
             intents=labels.intents,
             artifacts=labels.artifacts,
             topic=labels.topic,

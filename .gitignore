@@ -14,3 +14,4 @@ eval/.no_user_examples.jsonl
 eval/results/*.json
 runs/
 .DS_Store
+config/resumes/

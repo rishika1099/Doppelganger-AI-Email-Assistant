@@ -24,6 +24,9 @@ artifacts:
     label: Data Science resume
     value: https://example.com/your-ds-resume.pdf
     use_when: the email is about data science, ML, analytics or data roles and asks for a resume/CV
+    # Optional: a local PDF to attach in Gmail as well as the link (path relative to this file).
+    # Keep it in config/resumes/, which git ignores.
+    # file: resumes/your-ds-resume.pdf
   swe_resume:
     label: Software Engineering resume
     value: https://example.com/your-swe-resume.pdf

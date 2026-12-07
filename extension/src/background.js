@@ -58,6 +58,22 @@ async function callApi(path, { method = "GET", body, timeoutMs = 120000, headers
   }
 }
 
+// Fetch a profile file (e.g. a resume PDF) and hand it to the content script as base64.
+async function getAttachment(key) {
+  if (!/^[a-z0-9_]+$/.test(key || "")) throw new Error("Bad attachment key.");
+  const { apiUrl, apiToken } = await getSettings();
+  const res = await fetch(`${validateUrl(apiUrl)}/attachments/${key}`, {
+    redirect: "error", cache: "no-store", credentials: "omit",
+    headers: apiToken ? { "X-API-Key": apiToken } : {},
+  });
+  if (!res.ok) throw new Error(`${res.status}: no file for ${key}`);
+  const bytes = new Uint8Array(await res.arrayBuffer());
+  let bin = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  const name = /filename="?([^";]+)"?/.exec(res.headers.get("Content-Disposition") || "")?.[1] || `${key}.pdf`;
+  return { name, type: res.headers.get("Content-Type") || "application/pdf", data: btoa(bin) };
+}
+
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   const popup = sender.url === chrome.runtime.getURL("src/popup.html");
   const handlers = {
@@ -76,6 +92,10 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       });
     },
     feedback: () => callApi("/feedback", { method: "POST", body: msg.payload }),
+    attachment: async () => {
+      if (!(await getSettings()).processingConsent) throw new Error("Allow email processing in the popup first.");
+      return getAttachment(msg.key);
+    },
   };
   const handler = handlers[msg.type];
   if (!handler) return false;

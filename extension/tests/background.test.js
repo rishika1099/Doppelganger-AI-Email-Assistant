@@ -19,10 +19,14 @@ function harness(initial = {}) {
     runtime: { getURL: path => `chrome-extension://test/${path}`, onMessage: { addListener: fn => { handler = fn; } } },
     commands: { onCommand: { addListener: () => {} } },
   };
-  const context = vm.createContext({ chrome, URL, AbortController, setTimeout, clearTimeout,
+  const context = vm.createContext({ chrome, URL, AbortController, setTimeout, clearTimeout, btoa,
     fetch: async (url, options) => {
       calls.push({ url, ...options });
-      return { ok: true, json: async () => ({ status: "ok" }) };
+      return {
+        ok: true, json: async () => ({ status: "ok" }),
+        arrayBuffer: async () => new TextEncoder().encode("%PDF-1.4").buffer,
+        headers: { get: (k) => (k === "Content-Disposition" ? 'inline; filename="resume.pdf"' : "application/pdf") },
+      };
     },
   });
   vm.runInContext(fs.readFileSync(require("node:path").join(__dirname, "../src/background.js"), "utf8"), context);
@@ -70,4 +74,17 @@ test("legacy credentials migrate out of synchronized storage", async () => {
   assert.equal(h.values.local.apiToken, "OLD_SECRET");
   assert.equal(h.values.local.processingConsent, false);
   assert.equal(h.values.sync.apiToken, undefined);
+});
+
+test("attachments need consent, a safe key, and come back as base64", async () => {
+  const h = harness({ apiToken: "LOCAL_SECRET" });
+  assert.equal((await h.message({ type: "attachment", key: "ds_resume" })).ok, false);
+  h.values.local.processingConsent = true;
+  assert.equal((await h.message({ type: "attachment", key: "../profile" })).ok, false);
+  assert.equal(h.calls.length, 0);
+  const res = await h.message({ type: "attachment", key: "ds_resume" });
+  assert.equal(res.ok, true);
+  assert.deepEqual({ ...res.data }, { name: "resume.pdf", type: "application/pdf", data: btoa("%PDF-1.4") });
+  assert.equal(h.calls[0].url, "http://localhost:8001/api/attachments/ds_resume");
+  assert.equal(h.calls[0].headers["X-API-Key"], "LOCAL_SECRET");
 });

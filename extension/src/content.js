@@ -216,7 +216,10 @@
     lastResult = res.data;
     render(root, res.data);
     const { data: settings } = await send({ type: "settings" });
-    if (settings?.autoInsert) insertDraft(res.data.draft_reply);
+    if (settings?.autoInsert) {
+      insertDraft(res.data.draft_reply);
+      attachFiles(root, res.data.attachments);
+    }
   }
 
   function render(root, r) {
@@ -249,7 +252,10 @@
     const ins = el("button", { class: "btn primary" }, "Insert");
     const copy = el("button", { class: "btn" }, "Copy");
     const save = el("button", { class: "btn", title: "Teach the assistant: save this as an example of your style" }, "👍 Save as example");
-    ins.onclick = () => insertDraft(ta.value);
+    ins.onclick = () => {
+      insertDraft(ta.value);
+      attachFiles(root, r.attachments);
+    };
     copy.onclick = async () => {
       await navigator.clipboard.writeText(ta.value);
       copy.textContent = "Copied ✓";
@@ -298,6 +304,35 @@
   function editorText() {
     const ed = currentEditor();
     return ed ? globalThis.AIEA.cleanText(ed.innerText) : "";
+  }
+
+  // Attach profile files (resume PDFs) by dropping them on the reply box, the way a drag and drop would.
+  // Each file is attached once per reply box; if the drop fails, the link in the draft still works.
+  const attachedTo = new WeakMap();
+
+  async function attachFiles(root, keys) {
+    const ed = currentEditor();
+    if (!ed || !keys?.length) return;
+    const done = attachedTo.get(ed) || new Set();
+    attachedTo.set(ed, done);
+    const out = root.querySelector(".out");
+    for (const key of keys) {
+      if (done.has(key)) continue;
+      done.add(key);
+      const res = await send({ type: "attachment", key });
+      if (!res.ok) {
+        out.append(el("div", { class: "warn" }, `⚠️ Couldn't attach ${key.replace(/_/g, " ")}: ${res.error}`));
+        continue;
+      }
+      const bytes = Uint8Array.from(atob(res.data.data), (c) => c.charCodeAt(0));
+      const file = new File([bytes], res.data.name, { type: res.data.type });
+      const dt = new DataTransfer();
+      dt.items.add(file);
+      for (const type of ["dragenter", "dragover", "drop"]) {
+        ed.dispatchEvent(new DragEvent(type, { bubbles: true, cancelable: true, dataTransfer: dt }));
+      }
+      out.append(el("div", { class: "muted" }, `📄 Attached ${res.data.name}`));
+    }
   }
 
   function insertDraft(text) {
