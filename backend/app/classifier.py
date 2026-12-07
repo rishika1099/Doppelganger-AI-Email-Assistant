@@ -67,7 +67,7 @@ async def classify(
 ) -> Classification:
     h_intents, h_artifacts, h_topic = heuristic_labels(text, neighbors, profile)
     if mode == "heuristic":
-        return Classification(intents=h_intents, artifacts=with_companions(h_artifacts, profile), topic=h_topic, method="heuristic")
+        return Classification(intents=h_intents, artifacts=with_companions(h_artifacts, profile, h_intents), topic=h_topic, method="heuristic")
 
     allowed_artifacts = list(profile.artifacts) or list(ARTIFACT_KEYS)
     try:
@@ -79,23 +79,31 @@ async def classify(
         topic = str(data.get("topic") or h_topic)[:60]
     except Exception as exc:  # noqa: BLE001 - fall back rather than fail the request
         logger.warning("LLM classification failed (%s); using heuristic labels", type(exc).__name__)
-        return Classification(intents=h_intents, artifacts=with_companions(h_artifacts, profile), topic=h_topic, method="heuristic-fallback",
+        return Classification(intents=h_intents, artifacts=with_companions(h_artifacts, profile, h_intents), topic=h_topic, method="heuristic-fallback",
                               agreement=0.5)
 
     agreement = 0.5 * _jaccard(intents, h_intents) + 0.5 * _jaccard(artifacts, h_artifacts)
     if mode == "hybrid":
         # Keyword artifact hits are high precision (e.g. the email literally says "Zoom"): add any the LLM missed.
-        for a in h_artifacts:
+        # A named meeting link ("zoom") beats the generic booking link when both match.
+        for a in sorted(h_artifacts, key=lambda k: k == "calendly"):
             if a not in artifacts and keyword_artifacts(text).get(a, 0) >= 1 and not _conflicts(a, artifacts):
                 artifacts.append(a)
-    return Classification(intents=intents, artifacts=with_companions(artifacts, profile), topic=topic,
+    return Classification(intents=intents, artifacts=with_companions(artifacts, profile, intents), topic=topic,
                           method=mode,
                           agreement=round(agreement, 3))
 
 
-def with_companions(artifacts: list[str], profile: Profile) -> list[str]:
-    """Add artifacts that belong together (GitHub and portfolio), when the profile has them."""
+def with_companions(artifacts: list[str], profile: Profile, intents: list[str] = ()) -> list[str]:
+    """Add artifacts that belong together (GitHub and portfolio), when the profile has them.
+
+    A request to meet always gets a way to book: the booking link, unless a meeting link is already there.
+    """
     out = list(artifacts)
+    has = lambda k: not profile.artifacts or k in profile.enabled_artifacts  # noqa: E731
+    if ({"schedule", "reschedule"} & set(intents) and not {"calendly", "zoom_link"} & set(out)
+            and has("calendly")):
+        out.append("calendly")
     for a in artifacts:
         for c in COMPANIONS.get(a, ()):
             if c not in out and (not profile.artifacts or c in profile.enabled_artifacts):
@@ -104,6 +112,8 @@ def with_companions(artifacts: list[str], profile: Profile) -> list[str]:
 
 
 def _conflicts(candidate: str, chosen: list[str]) -> bool:
-    """Do not add a second resume when one was already chosen."""
-    resumes = set(RESUME_KEYS)
-    return candidate in resumes and bool(resumes & set(chosen))
+    """Do not add a second resume, or a second meeting link, when one was already chosen."""
+    for group in (set(RESUME_KEYS), {"calendly", "zoom_link"}):
+        if candidate in group and group & set(chosen):
+            return True
+    return False

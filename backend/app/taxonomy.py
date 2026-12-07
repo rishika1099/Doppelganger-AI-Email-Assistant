@@ -73,7 +73,9 @@ _INTENT_RULES: dict[str, list[str]] = {
 }
 
 _ARTIFACT_RULES: dict[str, list[str]] = {
-    "calendly": [r"\bcalendly", r"\bbook a (time|slot)", r"\byour availability", r"\bschedul"],
+    "calendly": [r"\bcalendly", r"\bbook a (time|slot)", r"\byour availability", r"\bschedul",
+                 r"\bare you (free|available)", r"\b(intro|introductory|quick|short|brief|first) (call|chat)",
+                 r"\bfind a time", r"\btime to (talk|chat|connect|meet)", r"\bhop on a call"],
     "zoom_link": [r"\bzoom", r"\bvideo call", r"\bvirtual(ly)? meet", r"\bmeeting link", r"\bonline meeting"],
     "ds_resume": [r"\b(data scien|machine learning|\bml\b|analytics|data analyst|ai/ml)"],
     "swe_resume": [r"\b(software engineer|swe\b|backend|frontend|full[- ]stack|developer role)"],

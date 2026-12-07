@@ -210,3 +210,11 @@ def test_multi_line_signature_kept_once(profile):
                   "Hi Ana,\n\nSounds great!\n\nBest,\nRishika Mamidibathula\n[link]"]:
         out = finalize_reply(draft, profile, [], "").text
         assert out.endswith("Rishika Mamidibathula\nrishika-m.com") and out.count("Rishika") == 1
+
+
+def test_meeting_requests_get_the_booking_link(profile):
+    from app.classifier import with_companions
+    assert "calendly" in keyword_artifacts("Are you free for a 30 minute intro call sometime next week?")
+    assert with_companions(["ai_resume"], profile, ["schedule", "send_materials"]) == ["ai_resume", "calendly"]
+    assert with_companions(["zoom_link"], profile, ["schedule"]) == ["zoom_link"]
+    assert with_companions([], profile, ["confirm"]) == []
