@@ -28,7 +28,8 @@ Intents (pick every one that applies, most important first):
 {intents}
 
 Artifacts the recipient could share in the reply (pick only those the reply genuinely needs; be precise,
-e.g. a data science role needs ds_resume, not swe_resume; pick none if nothing should be shared):
+e.g. a data science role needs ds_resume, a forward deployed engineer role needs fde_resume; pick at most
+one resume, the one closest to the role; pick none if nothing should be shared):
 {artifacts}
 
 Topic: a short category such as "Recruiter/Job Search", "Professor/Academic", "Group/Event Coordination",

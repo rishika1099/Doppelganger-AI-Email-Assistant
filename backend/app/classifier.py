@@ -9,7 +9,7 @@ from app.profile import Profile
 from app.prompts import CLASSIFY_SYSTEM, classify_prompt
 from app.retrieval.graph import Example
 from app.schemas import Classification
-from app.taxonomy import ARTIFACT_KEYS, INTENTS, keyword_artifacts, keyword_intents, normalize_labels
+from app.taxonomy import ARTIFACT_KEYS, INTENTS, RESUME_KEYS, keyword_artifacts, keyword_intents, normalize_labels
 
 logger = logging.getLogger(__name__)
 
@@ -85,6 +85,6 @@ async def classify(
 
 
 def _conflicts(candidate: str, chosen: list[str]) -> bool:
-    """Do not add swe_resume when the LLM already chose ds_resume (and vice versa)."""
-    resumes = {"ds_resume", "swe_resume"}
+    """Do not add a second resume when one was already chosen."""
+    resumes = set(RESUME_KEYS)
     return candidate in resumes and bool(resumes & set(chosen))

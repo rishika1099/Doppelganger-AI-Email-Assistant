@@ -28,6 +28,18 @@ artifacts:
     label: Software Engineering resume
     value: https://example.com/your-swe-resume.pdf
     use_when: the email is about software engineering or developer roles and asks for a resume/CV
+  mle_resume:
+    label: Machine Learning Engineer resume
+    value: https://example.com/your-mle-resume.pdf
+    use_when: the email is about machine learning engineer, MLOps or ML platform roles and asks for a resume/CV
+  fde_resume:
+    label: Forward Deployed Engineer resume
+    value: https://example.com/your-fde-resume.pdf
+    use_when: the email is about forward deployed, solutions or customer engineer roles and asks for a resume/CV
+  ai_resume:
+    label: AI Engineer resume
+    value: https://example.com/your-ai-resume.pdf
+    use_when: the email is about AI engineer, LLM engineer or applied AI roles and asks for a resume/CV
   linkedin_profile:
     label: LinkedIn
     value: https://www.linkedin.com/in/your-handle/

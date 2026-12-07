@@ -21,6 +21,9 @@ ARTIFACT_KEYS: tuple[str, ...] = (
     "zoom_link",
     "ds_resume",
     "swe_resume",
+    "mle_resume",
+    "fde_resume",
+    "ai_resume",
     "linkedin_profile",
     "github",
     "portfolio",
@@ -28,6 +31,9 @@ ARTIFACT_KEYS: tuple[str, ...] = (
     "draft",
     "report",
 )
+
+# Resume variants, most specific role first: when an email matches several, keep the first.
+RESUME_KEYS: tuple[str, ...] = ("fde_resume", "mle_resume", "ai_resume", "ds_resume", "swe_resume")
 
 # Labels that can stand in for each other (e.g. a Calendly link answers a "send me a zoom" ask).
 EQUIVALENT: dict[str, set[str]] = {
@@ -65,6 +71,9 @@ _ARTIFACT_RULES: dict[str, list[str]] = {
     "zoom_link": [r"\bzoom", r"\bvideo call", r"\bvirtual(ly)? meet", r"\bmeeting link", r"\bonline meeting"],
     "ds_resume": [r"\b(data scien|machine learning|\bml\b|analytics|data analyst|ai/ml)"],
     "swe_resume": [r"\b(software engineer|swe\b|backend|frontend|full[- ]stack|developer role)"],
+    "mle_resume": [r"\b(machine learning engineer|ml engineer|mle\b|ml infra|mlops|ml platform)"],
+    "fde_resume": [r"\b(forward[- ]deployed|fde\b|solutions engineer|customer engineer|deployment engineer)"],
+    "ai_resume": [r"\b(ai engineer|llm engineer|applied ai|gen(erative)? ?ai|ai product engineer)"],
     "linkedin_profile": [r"\blinkedin", r"\bprofessional profile", r"\bconnect (with you|on)"],
     "github": [r"\bgithub", r"\bcode samples?", r"\brepositor"],
     "portfolio": [r"\bportfolio", r"\bwork samples?", r"\bpersonal (site|website)"],
@@ -91,9 +100,13 @@ def keyword_intents(text: str) -> dict[str, int]:
 def keyword_artifacts(text: str) -> dict[str, int]:
     hits = {k: sum(1 for p in pats if p.search(text)) for k, pats in _COMPILED_ARTIFACTS.items()}
     # Domain words alone do not mean "send a resume": require an explicit resume/CV mention.
+    resumes = [k for k in RESUME_KEYS if hits.get(k)]
     if not _RESUME.search(text):
-        hits.pop("ds_resume", None)
-        hits.pop("swe_resume", None)
+        for k in resumes:
+            hits.pop(k)
+    else:
+        for k in resumes[1:]:
+            hits.pop(k)
     return {k: v for k, v in hits.items() if v}
 
 

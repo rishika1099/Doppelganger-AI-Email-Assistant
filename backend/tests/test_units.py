@@ -176,3 +176,15 @@ def test_reply_tags_copied_from_examples_are_removed(profile):
     out = finalize_reply(draft, profile, [], "").text
     assert "<" not in out and ">" not in out
     assert out.startswith("Hi Sam,") and out.count("Rishika") == 1
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("Please send your resume for our Forward Deployed Engineer role.", "fde_resume"),
+    ("Could you share your CV for the Machine Learning Engineer opening?", "mle_resume"),
+    ("We're hiring an AI Engineer to build LLM apps. Can you send your resume?", "ai_resume"),
+    ("Please send your resume for the data scientist role.", "ds_resume"),
+    ("Send your resume for our backend software engineer team.", "swe_resume"),
+])
+def test_one_resume_matches_the_role(text, expected):
+    resumes = [k for k in keyword_artifacts(text) if k.endswith("_resume")]
+    assert resumes == [expected]
