@@ -2,6 +2,9 @@
 
 > Meet **Doppelgänger** 🧌, your email clone. It answers your Gmail and Outlook in your voice, and every draft you fix makes it a better copy of you.
 
+![Doppelgänger drafting a reply in Gmail: it picked the AI Engineer resume, attached the PDF, and added LinkedIn, GitHub and the portfolio](docs/gmail-demo.png)
+
+*A recruiter asks for a resume, LinkedIn, code samples and a call. Doppelgänger picks the AI Engineer resume, attaches the PDF, adds the links and signs off once.*
 
 A Chrome extension and Python backend that drafts email replies in Gmail and Outlook **in your own voice**,
 using Graph RAG over your past replies, and **keeps learning from the edits you make**.
