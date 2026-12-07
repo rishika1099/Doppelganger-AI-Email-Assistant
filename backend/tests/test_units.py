@@ -195,3 +195,9 @@ def test_email_address_only_when_asked_for():
     assert "email_address" in keyword_artifacts("What's the best email to reach you?")
     assert "email_address" in keyword_artifacts("Could you share your email address?")
     assert "email_address" not in keyword_artifacts("Thanks for your email yesterday.")
+
+
+def test_code_samples_get_github_and_portfolio(profile):
+    from app.classifier import with_companions
+    assert set(with_companions(["github"], profile)) == {"github", "portfolio"}
+    assert set(with_companions(["portfolio", "calendly"], profile)) == {"portfolio", "github", "calendly"}

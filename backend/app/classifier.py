@@ -11,6 +11,7 @@ from app.retrieval.graph import Example
 from app.schemas import Classification
 from app.taxonomy import (
     ARTIFACT_KEYS,
+    COMPANIONS,
     INTENTS,
     RESUME_KEYS,
     keyword_artifacts,
@@ -66,7 +67,7 @@ async def classify(
 ) -> Classification:
     h_intents, h_artifacts, h_topic = heuristic_labels(text, neighbors, profile)
     if mode == "heuristic":
-        return Classification(intents=h_intents, artifacts=h_artifacts, topic=h_topic, method="heuristic")
+        return Classification(intents=h_intents, artifacts=with_companions(h_artifacts, profile), topic=h_topic, method="heuristic")
 
     allowed_artifacts = list(profile.artifacts) or list(ARTIFACT_KEYS)
     try:
@@ -78,7 +79,7 @@ async def classify(
         topic = str(data.get("topic") or h_topic)[:60]
     except Exception as exc:  # noqa: BLE001 - fall back rather than fail the request
         logger.warning("LLM classification failed (%s); using heuristic labels", type(exc).__name__)
-        return Classification(intents=h_intents, artifacts=h_artifacts, topic=h_topic, method="heuristic-fallback",
+        return Classification(intents=h_intents, artifacts=with_companions(h_artifacts, profile), topic=h_topic, method="heuristic-fallback",
                               agreement=0.5)
 
     agreement = 0.5 * _jaccard(intents, h_intents) + 0.5 * _jaccard(artifacts, h_artifacts)
@@ -87,8 +88,19 @@ async def classify(
         for a in h_artifacts:
             if a not in artifacts and keyword_artifacts(text).get(a, 0) >= 1 and not _conflicts(a, artifacts):
                 artifacts.append(a)
-    return Classification(intents=intents, artifacts=artifacts, topic=topic, method=mode,
+    return Classification(intents=intents, artifacts=with_companions(artifacts, profile), topic=topic,
+                          method=mode,
                           agreement=round(agreement, 3))
+
+
+def with_companions(artifacts: list[str], profile: Profile) -> list[str]:
+    """Add artifacts that belong together (GitHub and portfolio), when the profile has them."""
+    out = list(artifacts)
+    for a in artifacts:
+        for c in COMPANIONS.get(a, ()):
+            if c not in out and (not profile.artifacts or c in profile.enabled_artifacts):
+                out.append(c)
+    return out
 
 
 def _conflicts(candidate: str, chosen: list[str]) -> bool:

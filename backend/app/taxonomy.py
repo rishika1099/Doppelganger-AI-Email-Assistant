@@ -38,6 +38,9 @@ ARTIFACT_KEYS: tuple[str, ...] = (
 # Resume variants, most specific role first: when an email matches several, keep the first.
 RESUME_KEYS: tuple[str, ...] = ("aipm_resume", "fde_resume", "mle_resume", "ai_resume", "ds_resume", "swe_resume")
 
+# Artifacts that always travel together: code samples get both GitHub and the portfolio.
+COMPANIONS: dict[str, tuple[str, ...]] = {"github": ("portfolio",), "portfolio": ("github",)}
+
 # Labels that can stand in for each other (e.g. a Calendly link answers a "send me a zoom" ask).
 EQUIVALENT: dict[str, set[str]] = {
     "zoom_link": {"calendly"},
