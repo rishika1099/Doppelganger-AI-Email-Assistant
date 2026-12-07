@@ -40,6 +40,10 @@ artifacts:
     label: AI Engineer resume
     value: https://example.com/your-ai-resume.pdf
     use_when: the email is about AI engineer, LLM engineer or applied AI roles and asks for a resume/CV
+  aipm_resume:
+    label: AI Product Manager resume
+    value: https://example.com/your-aipm-resume.pdf
+    use_when: the email is about product manager or AI product roles and asks for a resume/CV
   linkedin_profile:
     label: LinkedIn
     value: https://www.linkedin.com/in/your-handle/

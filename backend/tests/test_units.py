@@ -183,6 +183,7 @@ def test_reply_tags_copied_from_examples_are_removed(profile):
     ("Could you share your CV for the Machine Learning Engineer opening?", "mle_resume"),
     ("We're hiring an AI Engineer to build LLM apps. Can you send your resume?", "ai_resume"),
     ("Please send your resume for the data scientist role.", "ds_resume"),
+    ("We're hiring an AI Product Manager. Could you send your resume?", "aipm_resume"),
     ("Send your resume for our backend software engineer team.", "swe_resume"),
 ])
 def test_one_resume_matches_the_role(text, expected):

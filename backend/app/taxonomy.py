@@ -24,6 +24,7 @@ ARTIFACT_KEYS: tuple[str, ...] = (
     "mle_resume",
     "fde_resume",
     "ai_resume",
+    "aipm_resume",
     "linkedin_profile",
     "github",
     "portfolio",
@@ -33,7 +34,7 @@ ARTIFACT_KEYS: tuple[str, ...] = (
 )
 
 # Resume variants, most specific role first: when an email matches several, keep the first.
-RESUME_KEYS: tuple[str, ...] = ("fde_resume", "mle_resume", "ai_resume", "ds_resume", "swe_resume")
+RESUME_KEYS: tuple[str, ...] = ("aipm_resume", "fde_resume", "mle_resume", "ai_resume", "ds_resume", "swe_resume")
 
 # Labels that can stand in for each other (e.g. a Calendly link answers a "send me a zoom" ask).
 EQUIVALENT: dict[str, set[str]] = {
@@ -73,6 +74,7 @@ _ARTIFACT_RULES: dict[str, list[str]] = {
     "swe_resume": [r"\b(software engineer|swe\b|backend|frontend|full[- ]stack|developer role)"],
     "mle_resume": [r"\b(machine learning engineer|ml engineer|mle\b|ml infra|mlops|ml platform)"],
     "fde_resume": [r"\b(forward[- ]deployed|fde\b|solutions engineer|customer engineer|deployment engineer)"],
+    "aipm_resume": [r"\b(product manager|product management|\bapm\b|\bpm (role|position|internship))"],
     "ai_resume": [r"\b(ai engineer|llm engineer|applied ai|gen(erative)? ?ai|ai product engineer)"],
     "linkedin_profile": [r"\blinkedin", r"\bprofessional profile", r"\bconnect (with you|on)"],
     "github": [r"\bgithub", r"\bcode samples?", r"\brepositor"],
