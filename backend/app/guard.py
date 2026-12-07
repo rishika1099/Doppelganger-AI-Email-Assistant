@@ -37,7 +37,9 @@ def finalize_reply(draft: str, profile: Profile, required_artifacts: list[str], 
     """
     warnings: list[str] = []
     used: list[str] = []
-    text = PREAMBLE.sub("", draft.strip())
+    # Small models sometimes copy the <reply> tags used around the few-shot examples.
+    text = re.sub(r"</?\s*(?:reply|incoming|example)\s*>", "", draft, flags=re.I)
+    text = PREAMBLE.sub("", text.strip())
     text = text.strip().strip('"').strip()
     enabled = profile.enabled_artifacts
 

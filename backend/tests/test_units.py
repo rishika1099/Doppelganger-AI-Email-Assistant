@@ -169,3 +169,10 @@ def test_reply_never_signs_off_twice(profile, draft):
     out = finalize_reply(draft, profile, [], "").text
     assert out.endswith("Looking forward to it,\nRishika") and out.count("Rishika") == 1
     assert "Here's my resume." in out
+
+
+def test_reply_tags_copied_from_examples_are_removed(profile):
+    draft = "<reply>Hi Sam,\n\nThanks for the reminder.\n\nBest,\nRishika</reply>"
+    out = finalize_reply(draft, profile, [], "").text
+    assert "<" not in out and ">" not in out
+    assert out.startswith("Hi Sam,") and out.count("Rishika") == 1
