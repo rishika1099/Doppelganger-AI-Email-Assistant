@@ -60,6 +60,10 @@ artifacts:
     label: Phone
     value: "+1 555 0100"
     use_when: the email asks for a phone number or a quick call
+  substack:
+    label: Substack
+    value: https://substack.com/@your-handle
+    use_when: the email asks about your writing, blog, newsletter or Substack
   draft:
     label: Draft
     value: ""
