@@ -1,8 +1,7 @@
 """Hybrid (dense + BM25) in-memory index with reciprocal rank fusion.
 
-The original project used an embedded Qdrant store, which locked the data folder whenever the notebook
-was open. For a personal mailbox-sized corpus (hundreds to a few thousand items) an in-memory numpy index
-is faster, has no lock files, and can be updated live when the user saves a new example.
+For a personal mailbox-sized corpus (hundreds to a few thousand items) an in-memory numpy index is fast,
+needs no database or lock files, and can be updated live when the user saves a new example.
 """
 from __future__ import annotations
 

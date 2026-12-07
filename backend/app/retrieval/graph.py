@@ -1,8 +1,7 @@
 """Label knowledge graph: example emails connected to their intent, artifact and topic nodes.
 
-The v1 graph only returned examples matching the exact intersection of predicted intents and
-artifacts, which silently returned nothing for any new combination. Here every example gets a soft
-overlap score (weighted Jaccard with partial credit for interchangeable labels), so retrieval
+Matching only the exact intersection of predicted intents and artifacts would return nothing for
+any new combination. Instead every example gets a soft overlap score (weighted Jaccard with partial credit for interchangeable labels), so retrieval
 degrades gracefully, and the score is fused with semantic similarity by the pipeline.
 """
 from __future__ import annotations

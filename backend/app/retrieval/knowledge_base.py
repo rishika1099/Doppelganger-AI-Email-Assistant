@@ -24,7 +24,7 @@ def _load_examples(path: Path, source: str) -> list[Example]:
         rows = json.loads(path.read_text(encoding="utf-8"))
     out = []
     for r in rows:
-        labels = r.get("labels", {})  # accept the v1 format too
+        labels = r.get("labels", {})  # also accept nested {"labels": {...}} rows
         out.append(Example(
             id=str(r.get("id") or uuid.uuid4()),
             subject=r.get("subject", ""),

@@ -35,7 +35,7 @@ flowchart TB
         RW --> PREF --> TR
     end
 
-    LLM{{"LLM: Ollama, Gemini, Vertex AI, Claude, OpenAI-compatible"}}
+    LLM{{"Llama 3.1 on your Mac via Ollama"}}
 
     U --> R
     GR --> D
@@ -47,20 +47,23 @@ flowchart TB
     TR -. "serve via Ollama" .-> LLM
 ```
 
-## What's new in v2
+## Features
 
-| | v1 | v2 |
-|---|---|---|
-| Links in replies | LLM copied URLs from examples (could invent or mix them up) | LLM writes `{{calendly}}`; backend swaps in your real link and **removes any URL or phone number it invented** |
-| Graph retrieval | exact intent ∩ artifact match, empty for unseen combinations | soft weighted-Jaccard over a label graph with interchangeable labels, fused with semantic score |
-| Vector store | embedded Qdrant (locked whenever the notebook was open) | in-memory hybrid index (dense + BM25), updated live, no lock files |
-| Classification | one LLM call; failure = error | LLM JSON cross-checked by keyword rules and kNN votes, with automatic fallback |
-| Confidence | top FAQ similarity | retrieval + label agreement + artifact coverage + knowledge, minus guard penalties |
-| Learning | none | Thompson-sampling bandit, best-of-N reward model, DPO preference logging and a LoRA training script |
-| Personal data | hard-coded in code and dataset | one git-ignored `config/profile.yaml` |
-| Extension | polling, first message only | MutationObserver, whole thread, tone and steer controls, sources, keyboard shortcut, shadow-DOM UI |
-| Providers | Ollama / Gemini (SDKs) | Ollama, Gemini, Vertex AI, Claude, OpenAI-compatible (plain HTTP), plus an offline `fake` provider |
-| Quality | manual | Python and JavaScript tests, ruff, CI, and an offline eval that gates on artifact F1 |
+- **Your links, never invented ones.** The model writes placeholders like `{{calendly}}` and the backend swaps in
+  your real link. Any URL or phone number the model makes up is removed.
+- **The right resume, attached.** Six role-specific resumes (data science, software, ML, forward deployed, AI
+  engineer, AI product). The draft links the one that fits the role and attaches the PDF in Gmail.
+- **Graph RAG retrieval.** Past replies are linked to their intents, artifacts and topics in a label graph, scored
+  with soft overlap, and fused with dense and BM25 search.
+- **Hybrid labelling.** The model's labels are cross-checked by keyword rules and nearest-neighbour votes, with a
+  fallback if the model fails.
+- **Confidence you can read.** Retrieval, label agreement, link coverage and knowledge hits, minus guard penalties.
+- **Learns from you.** A Thompson-sampling bandit, best-of-N reward model, DPO preference logging and a LoRA
+  training script.
+- **Private by default.** Runs on a local model; your profile, resumes and saved replies are git-ignored.
+- **Works where you write.** Chrome extension for Gmail and Outlook, with tone and steer controls, a draggable
+  panel, sources and a keyboard shortcut.
+- **Tested.** Python and JavaScript tests, ruff, CI, and an offline eval that gates on artifact F1.
 
 ## How it learns (RL and friends)
 
@@ -105,19 +108,18 @@ the reply box. The link stays in the draft as a fallback.
 
 **Docker:** `docker compose up` (backend + Ollama).
 
-## Using a hosted model
+## Other models (optional)
+
+Ollama with Llama 3.1 is the default, so nothing leaves your Mac. The backend can also call Claude, any
+OpenAI-compatible server (vLLM, LM Studio) or a remote Ollama:
 
 ```bash
-LLM_PROVIDER=gemini     LLM_API_KEY=...                       # gemini-2.5-flash
-LLM_PROVIDER=vertex     VERTEX_PROJECT=my-gcp-project         # Gemini on Vertex AI, billed to Cloud credits
-LLM_PROVIDER=anthropic  LLM_API_KEY=...                       # claude-haiku-5-5
-LLM_PROVIDER=openai     LLM_API_KEY=...                       # gpt-4o-mini
-LLM_PROVIDER=openai     LLM_BASE_URL=http://my-gpu-vm:8000/v1 LLM_MODEL=my-model   # vLLM / LM Studio
-LLM_PROVIDER=ollama     LLM_BASE_URL=http://my-gpu-vm:11434   # remote Ollama
+LLM_PROVIDER=anthropic  LLM_API_KEY=...
+LLM_PROVIDER=openai     LLM_BASE_URL=http://my-gpu-vm:8000/v1 LLM_MODEL=my-model
+LLM_PROVIDER=ollama     LLM_BASE_URL=http://my-gpu-vm:11434
 ```
 
-Vertex AI needs no API key: run `gcloud auth application-default login` once, and make sure the
-Vertex AI API (`aiplatform.googleapis.com`) is enabled on the project.
+A hosted model sees the email text, so turn on `MINIMIZE_PROMPTS=true` (see Privacy).
 
 ## API
 
@@ -157,7 +159,7 @@ backend/app/
   prompts.py          prompts (email fenced as untrusted data)
   learning/           Thompson-sampling bandit, reward model, edit reward
   retrieval/          embedders, hybrid index, label graph, knowledge base
-  llm/providers.py    Ollama, Gemini, Vertex AI, Claude, OpenAI-compatible, fake
+  llm/providers.py    Ollama (default), Claude, OpenAI-compatible and other providers, plus an offline fake
 extension/            MV3 extension (src/, tests/, icons/)
 eval/                 benchmark runner and metrics
 training/             SFT + DPO LoRA fine-tuning on your own preferences
