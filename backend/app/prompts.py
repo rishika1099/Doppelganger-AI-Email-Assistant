@@ -56,8 +56,9 @@ Rules:
    (for example "I'm not a customer") unless a fact says so.
 4. Keep the reply under {max_words} words. No subject line, no preamble like "Here is a draft".
    Write only the reply text, without <reply> tags or any other markup.
-5. Greet the sender by name when it is known. End with exactly this sign-off:
-{profile.signature}"""
+5. Greet the sender by name when it is known. End with exactly this sign-off (contact details are
+   added after it automatically):
+{chr(10).join(profile.signature.strip().split(chr(10))[:2])}"""
 
 
 def reply_prompt(

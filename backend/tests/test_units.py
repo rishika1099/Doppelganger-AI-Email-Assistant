@@ -201,3 +201,12 @@ def test_code_samples_get_github_and_portfolio(profile):
     from app.classifier import with_companions
     assert set(with_companions(["github"], profile)) == {"github", "portfolio"}
     assert set(with_companions(["portfolio", "calendly"], profile)) == {"portfolio", "github", "calendly"}
+
+
+def test_multi_line_signature_kept_once(profile):
+    profile.signature = "Best,\nRishika Mamidibathula\nrishika-m.com"
+    profile.full_name = "Rishika Mamidibathula"
+    for draft in ["Hi Ana,\n\nSounds great!\n\nThanks so much,\nRishika",
+                  "Hi Ana,\n\nSounds great!\n\nBest,\nRishika Mamidibathula\n[link]"]:
+        out = finalize_reply(draft, profile, [], "").text
+        assert out.endswith("Rishika Mamidibathula\nrishika-m.com") and out.count("Rishika") == 1

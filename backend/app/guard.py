@@ -110,7 +110,7 @@ def _own_closing(text: str, profile: Profile) -> re.Match | None:
     names = "|".join(re.escape(n) for n in {profile.name, profile.full_name} if n)
     if not names:
         return None
-    return re.search(rf"\n[ \t]*([^\n]{{1,40}}[,!])[ \t]*\n[ \t]*(?:{names})[ \t]*$", text.rstrip())
+    return re.search(rf"\n[ \t]*([^\n]{{1,40}}[,!])[ \t]*\n[ \t]*(?:{names})[^\n]{{0,40}}(?:\n[^\n]{{0,120}}){{0,2}}$", text.rstrip())
 
 
 def _split_signoff(text: str, profile: Profile) -> tuple[str, str]:
@@ -128,5 +128,8 @@ def _split_signoff(text: str, profile: Profile) -> tuple[str, str]:
             body = body[: m.start()]
     own = _own_closing(body, profile)
     if own:
-        body, signoff = body[: own.start()], f"{own.group(1).strip()}\n{profile.name}"
+        # Keep the model's own closing line, then the rest of the signature (name, links).
+        sig_lines = profile.signature.strip().split("\n")
+        rest = "\n".join(sig_lines[1:]) if len(sig_lines) > 1 else profile.name
+        body, signoff = body[: own.start()], f"{own.group(1).strip()}\n{rest}"
     return body, signoff
