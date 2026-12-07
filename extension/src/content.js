@@ -79,6 +79,8 @@
       if (editor.hasAttribute(BTN_ATTR) || !visible(editor)) continue;
       editor.setAttribute(BTN_ATTR, "1");
       editor.addEventListener("focus", () => (lastEditor = editor));
+      // Where the mail client has its own Reply button, our button lives beside that instead.
+      if (adapter.replyButtonSelector) continue;
       const host = makeButton(() => {
         lastEditor = editor;
         openPanel();
