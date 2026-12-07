@@ -56,6 +56,10 @@ artifacts:
     label: Portfolio
     value: https://your-site.example.com
     use_when: the email asks for work samples, a portfolio, or a personal website
+  email_address:
+    label: Email
+    value: you@example.com
+    use_when: the email asks for your email address or the best address to reach you
   phone_number:
     label: Phone
     value: "+1 555 0100"
