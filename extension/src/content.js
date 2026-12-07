@@ -326,13 +326,27 @@
       }
       const bytes = Uint8Array.from(atob(res.data.data), (c) => c.charCodeAt(0));
       const file = new File([bytes], res.data.name, { type: res.data.type });
-      const dt = new DataTransfer();
-      dt.items.add(file);
-      for (const type of ["dragenter", "dragover", "drop"]) {
-        ed.dispatchEvent(new DragEvent(type, { bubbles: true, cancelable: true, dataTransfer: dt }));
-      }
+      await dropFile(ed, file);
       out.append(el("div", { class: "muted" }, `📄 Attached ${res.data.name}`));
     }
+  }
+
+  // Gmail shows a "Drop files here" overlay on dragenter and only accepts the drop on that overlay,
+  // so drag over the editor first, then drop on whatever sits at that point.
+  async function dropFile(ed, file) {
+    const dt = new DataTransfer();
+    dt.items.add(file);
+    const r = ed.getBoundingClientRect();
+    const x = Math.min(Math.max(r.left + 40, 0), innerWidth - 1);
+    const y = Math.min(Math.max(r.top + 40, 0), innerHeight - 1);
+    const fire = (node, type) =>
+      node.dispatchEvent(new DragEvent(type, { bubbles: true, cancelable: true, dataTransfer: dt, clientX: x, clientY: y }));
+    fire(ed, "dragenter");
+    fire(ed, "dragover");
+    await new Promise((res) => setTimeout(res, 300));
+    const target = document.elementFromPoint(x, y) || ed;
+    for (const type of ["dragenter", "dragover", "drop"]) fire(target, type);
+    await new Promise((res) => setTimeout(res, 300));
   }
 
   function insertDraft(text) {
