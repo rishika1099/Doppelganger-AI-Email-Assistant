@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 337" width="960" height="337" role="img" aria-labelledby="doppelganger-ai-email-assistant-title doppelganger-ai-email-assistant-desc">
+<title id="doppelganger-ai-email-assistant-title">Doppelganger architecture</title>
+<desc id="doppelganger-ai-email-assistant-desc">An email opened in Gmail or Outlook is matched to similar past replies, then labelled by intent and needed files. A bandit picks a drafting strategy, a label graph re-ranks the examples, and Llama 3.1 writes several drafts. A guard keeps only real links and a reward model picks the best draft. How much of the draft you keep updates the bandit and adds a new example.</desc>
+<defs>
+<marker id="doppelganger-ai-email-assistant-arrow" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#6f6a62"/></marker>
+<marker id="doppelganger-ai-email-assistant-link" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#3f6c8c"/></marker>
+<marker id="doppelganger-ai-email-assistant-accent" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#b5543a"/></marker>
+</defs>
+<rect width="960" height="337" rx="10" fill="#f4f0e8"/>
+<path d="M168,84 L216,84" fill="none" stroke="#6f6a62" stroke-width="1.2" marker-end="url(#doppelganger-ai-email-assistant-arrow)"/>
+<path d="M360,84 L408,84" fill="none" stroke="#6f6a62" stroke-width="1.2" marker-end="url(#doppelganger-ai-email-assistant-arrow)"/>
+<path d="M552,84 L600,84" fill="none" stroke="#6f6a62" stroke-width="1.2" marker-end="url(#doppelganger-ai-email-assistant-arrow)"/>
+<path d="M744,84 L792,84" fill="none" stroke="#6f6a62" stroke-width="1.2" marker-end="url(#doppelganger-ai-email-assistant-arrow)"/>
+<path d="M864,116 L864,202" fill="none" stroke="#6f6a62" stroke-width="1.2" marker-end="url(#doppelganger-ai-email-assistant-arrow)"/>
+<path d="M792,234 L744,234" fill="none" stroke="#6f6a62" stroke-width="1.2" marker-end="url(#doppelganger-ai-email-assistant-arrow)"/>
+<path d="M600,234 L552,234" fill="none" stroke="#6f6a62" stroke-width="1.2" marker-end="url(#doppelganger-ai-email-assistant-arrow)"/>
+<path d="M408,234 L360,234" fill="none" stroke="#6f6a62" stroke-width="1.2" marker-end="url(#doppelganger-ai-email-assistant-arrow)"/>
+<path d="M264,202 L264,116" fill="none" stroke="#b5543a" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#doppelganger-ai-email-assistant-accent)"/>
+<path d="M312,202 L312,159 L672,159 L672,116" fill="none" stroke="#b5543a" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#doppelganger-ai-email-assistant-accent)"/>
+<rect x="150" y="153" width="68" height="12" rx="2" fill="#f4f0e8"/>
+<text x="184" y="162" fill="#b5543a" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.06em" text-anchor="middle">NEW EXAMPLE</text>
+<rect x="472" y="153" width="41" height="12" rx="2" fill="#f4f0e8"/>
+<text x="492" y="162" fill="#b5543a" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.06em" text-anchor="middle">REWARD</text>
+<rect x="24" y="52" width="144" height="64" rx="6" fill="#fffdf9" stroke="#6f6a62" stroke-width="1"/>
+<rect x="36" y="62" width="88" height="12" rx="2" fill="none" stroke="#6f6a62" stroke-width="0.8"/>
+<text x="40" y="71" fill="#6f6a62" font-size="7" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.14em">GMAIL · OUTLOOK</text>
+<text x="36" y="90" fill="#1e1c19" font-size="12" font-weight="600" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">Incoming email</text>
+<text x="36" y="104" fill="#6f6a62" font-size="9" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">+ tone and notes</text>
+<rect x="216" y="52" width="144" height="64" rx="6" fill="#fffdf9" stroke="#1e1c19" stroke-width="1"/>
+<rect x="228" y="62" width="40" height="12" rx="2" fill="none" stroke="#1e1c19" stroke-width="0.8"/>
+<text x="232" y="71" fill="#1e1c19" font-size="7" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.14em">SEARCH</text>
+<text x="228" y="90" fill="#1e1c19" font-size="12" font-weight="600" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">Similar replies</text>
+<text x="228" y="104" fill="#6f6a62" font-size="9" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">embeddings + BM25</text>
+<rect x="408" y="52" width="144" height="64" rx="6" fill="#fffdf9" stroke="#1e1c19" stroke-width="1"/>
+<rect x="420" y="62" width="51" height="12" rx="2" fill="none" stroke="#1e1c19" stroke-width="0.8"/>
+<text x="424" y="71" fill="#1e1c19" font-size="7" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.14em">CLASSIFY</text>
+<text x="420" y="90" fill="#1e1c19" font-size="12" font-weight="600" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">Intent + files</text>
+<text x="420" y="104" fill="#6f6a62" font-size="9" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">LLM · rules · votes</text>
+<rect x="600" y="52" width="144" height="64" rx="6" fill="#f6e7e0" stroke="#b5543a" stroke-width="1"/>
+<rect x="612" y="62" width="40" height="12" rx="2" fill="none" stroke="#b5543a" stroke-width="0.8"/>
+<text x="616" y="71" fill="#b5543a" font-size="7" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.14em">BANDIT</text>
+<text x="612" y="90" fill="#1e1c19" font-size="12" font-weight="600" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">Pick a strategy</text>
+<text x="612" y="104" fill="#6f6a62" font-size="9" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">Thompson sampling</text>
+<rect x="792" y="52" width="144" height="64" rx="6" fill="#fffdf9" stroke="#1e1c19" stroke-width="1"/>
+<rect x="804" y="62" width="35" height="12" rx="2" fill="none" stroke="#1e1c19" stroke-width="0.8"/>
+<text x="808" y="71" fill="#1e1c19" font-size="7" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.14em">GRAPH</text>
+<text x="804" y="90" fill="#1e1c19" font-size="12" font-weight="600" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">Re-rank examples</text>
+<text x="804" y="104" fill="#6f6a62" font-size="9" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">intent · file · topic</text>
+<rect x="792" y="202" width="144" height="64" rx="6" fill="#fffdf9" stroke="#1e1c19" stroke-width="1"/>
+<rect x="804" y="212" width="56" height="12" rx="2" fill="none" stroke="#1e1c19" stroke-width="0.8"/>
+<text x="808" y="221" fill="#1e1c19" font-size="7" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.14em">LLAMA 3.1</text>
+<text x="804" y="240" fill="#1e1c19" font-size="12" font-weight="600" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">Write drafts</text>
+<text x="804" y="254" fill="#6f6a62" font-size="9" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">one or more</text>
+<rect x="600" y="202" width="144" height="64" rx="6" fill="#fffdf9" stroke="#1e1c19" stroke-width="1"/>
+<rect x="612" y="212" width="35" height="12" rx="2" fill="none" stroke="#1e1c19" stroke-width="0.8"/>
+<text x="616" y="221" fill="#1e1c19" font-size="7" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.14em">GUARD</text>
+<text x="612" y="240" fill="#1e1c19" font-size="12" font-weight="600" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">Check + choose</text>
+<text x="612" y="254" fill="#6f6a62" font-size="9" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">real links only</text>
+<rect x="408" y="202" width="144" height="64" rx="6" fill="#fffdf9" stroke="#6f6a62" stroke-width="1"/>
+<rect x="420" y="212" width="67" height="12" rx="2" fill="none" stroke="#6f6a62" stroke-width="0.8"/>
+<text x="424" y="221" fill="#6f6a62" font-size="7" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.14em">DRAFT PANEL</text>
+<text x="420" y="240" fill="#1e1c19" font-size="12" font-weight="600" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">You edit and save</text>
+<text x="420" y="254" fill="#6f6a62" font-size="9" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">confidence · sources</text>
+<rect x="216" y="202" width="144" height="64" rx="6" fill="#fffdf9" stroke="#1e1c19" stroke-width="1"/>
+<rect x="228" y="212" width="51" height="12" rx="2" fill="none" stroke="#1e1c19" stroke-width="0.8"/>
+<text x="232" y="221" fill="#1e1c19" font-size="7" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.14em">LEARNING</text>
+<text x="228" y="240" fill="#1e1c19" font-size="12" font-weight="600" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">Score the edit</text>
+<text x="228" y="254" fill="#6f6a62" font-size="9" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">how much you kept</text>
+<line x1="24" y1="297" x2="936" y2="297" stroke="rgba(30,28,25,0.12)" stroke-width="0.8"/>
+<rect x="24" y="313" width="16" height="10" rx="2" fill="#f6e7e0" stroke="#b5543a" stroke-width="1"/>
+<text x="48" y="321" fill="#6f6a62" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.08em">FOCAL: THE BANDIT</text>
+<rect x="167" y="313" width="16" height="10" rx="2" fill="#fffdf9" stroke="#1e1c19" stroke-width="1"/>
+<text x="191" y="321" fill="#6f6a62" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.08em">STEP</text>
+<rect x="237" y="313" width="16" height="10" rx="2" fill="#fffdf9" stroke="#6f6a62" stroke-width="1"/>
+<text x="261" y="321" fill="#6f6a62" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.08em">INPUT / OUTPUT</text>
+<line x1="363" y1="318" x2="379" y2="318" stroke="#b5543a" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="387" y="321" fill="#6f6a62" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.08em">LOOP BACK</text>
+</svg>
